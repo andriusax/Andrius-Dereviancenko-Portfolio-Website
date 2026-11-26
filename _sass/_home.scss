@@ -11,16 +11,14 @@
   padding-top: 6rem;
 }
 
+// Fluid size (not the fixed per-breakpoint scale used elsewhere) on purpose:
+// this line must never wrap, at any viewport width, so it scales
+// continuously with vw instead of jumping between two fixed sizes.
 .hero__name {
   color: var(--color-ink);
-  max-width: 48rem;
-  font-size: 1.625rem;
-  line-height: 0.962;
-
-  @include desktop {
-    font-size: var(--fs-hero);
-    line-height: var(--lh-hero);
-  }
+  white-space: nowrap;
+  font-size: clamp(1.1rem, 6vw, var(--fs-hero));
+  line-height: var(--lh-hero);
 }
 
 .hero__tagline {
