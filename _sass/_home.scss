@@ -5,6 +5,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  text-align: center;
   gap: 1.5rem;
   padding-top: 6rem;
 }
@@ -37,6 +39,7 @@
 .hero__ctas {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1.5rem 2.5rem;
 }
 
