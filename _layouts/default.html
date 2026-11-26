@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+</head>
+<body>
+{% include navbar.html %}
+{% include color-switcher.html %}
+
+<main>
+{{ content }}
+</main>
+
+<script src="{{ '/assets/js/navbar.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/color-switcher.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/work-preview.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/fx/reveal.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/fx/cursor.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/fx/grain.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/fx/magnetic.js' | relative_url }}"></script>
+</body>
+</html>

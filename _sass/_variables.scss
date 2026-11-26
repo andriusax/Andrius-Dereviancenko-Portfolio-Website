@@ -1,0 +1,55 @@
+// Design tokens pulled from the Figma dev-mode export + prior decisions
+// (see project memory: Gruppo-only type, #FFF59E bg, #96BFE6 accent text).
+
+$breakpoint-mobile: 767px;
+
+@mixin mobile {
+  @media (max-width: $breakpoint-mobile) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $breakpoint-mobile + 1) {
+    @content;
+  }
+}
+
+:root {
+  // Palette (also the 4 color-switcher swatches)
+  --yellow: #FFF59E;
+  --blue: #96BFE6;
+  --green: #B5FFC2;
+  --orange: #FF5200;
+  --ink: #000000;
+  --paper: #FFFFFF;
+  --screenshot-grey: #D9D9D9;
+
+  // Active theme (swapped by the color switcher — assets/js/color-switcher.js)
+  --color-bg: var(--yellow);
+  --color-accent: var(--blue);
+  --color-ink: var(--ink);
+  --color-divider: rgba(255, 82, 0, 0.5);
+
+  // Type — font-size / line-height-ratio pairs, matching the Figma scale exactly
+  --fs-meta: 0.8125rem;   --lh-meta: 1;        // 13 / 13
+  --fs-nav: 0.9375rem;    --lh-nav: 0.933;     // 15 / 14
+  --fs-body: 1rem;        --lh-body: 0.9375;   // 16 / 15
+  --fs-subheading: 1.25rem; --lh-subheading: 0.95; // 20 / 19
+  --fs-heading: 1.75rem;  --lh-heading: 0.964; // 28 / 27 — constant across breakpoints per spec
+  --fs-hero: 3.5rem;      --lh-hero: 0.964;    // 56 / 54 — constant across breakpoints per spec
+
+  --font-primary: 'Gruppo', sans-serif;
+
+  // Layout
+  --page-pad: 1.375rem;   // 22px corner padding, mobile reference
+  --divider-weight: 4px;
+
+  @include desktop {
+    --page-pad: 2.75rem; // ~44px, breathes more at desktop widths
+  }
+}
+
+:root[data-theme="blue"]   { --color-bg: var(--blue);   --color-accent: var(--yellow); }
+:root[data-theme="green"]  { --color-bg: var(--green);  --color-accent: var(--orange); }
+:root[data-theme="orange"] { --color-bg: var(--orange); --color-accent: var(--blue); }

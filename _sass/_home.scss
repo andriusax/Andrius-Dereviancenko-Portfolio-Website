@@ -1,0 +1,71 @@
+@use "variables" as *;
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  padding-top: 6rem;
+}
+
+.hero__name {
+  color: var(--color-ink);
+  max-width: 48rem;
+  font-size: 1.625rem;
+  line-height: 0.962;
+
+  @include desktop {
+    font-size: var(--fs-hero);
+    line-height: var(--lh-hero);
+  }
+}
+
+.hero__tagline {
+  color: var(--color-accent);
+  max-width: 28rem;
+  font-size: var(--fs-subheading);
+  line-height: var(--lh-subheading);
+
+  @include desktop {
+    font-size: var(--fs-heading);
+    line-height: var(--lh-heading);
+    max-width: 32rem;
+  }
+}
+
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+}
+
+.hero__cta {
+  color: var(--color-accent);
+  font-size: var(--fs-subheading);
+  line-height: var(--lh-subheading);
+  position: relative;
+
+  @include desktop {
+    font-size: var(--fs-heading);
+    line-height: var(--lh-heading);
+  }
+}
+
+.hero__cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.hero__cta:hover::after,
+.hero__cta:focus-visible::after {
+  transform: scaleX(1);
+}

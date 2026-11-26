@@ -1,0 +1,22 @@
+---
+layout: default
+title: About
+permalink: /about/
+---
+<div class="about">
+  <div class="about__portrait reveal">
+    {% if site.data.site.about_photo and site.data.site.about_photo != "" %}
+      <img src="{{ site.data.site.about_photo | relative_url }}" alt="Portrait of Andrius Dereviancenko">
+    {% else %}
+      {% include placeholder.html label="portrait" color="var(--green)" %}
+    {% endif %}
+  </div>
+  <div class="about__content">
+    <h1 class="about__heading reveal">About</h1>
+    <hr class="about__divider">
+    <p class="about__text reveal" data-reveal-delay="100">{{ site.data.site.about_text }}</p>
+    {% if site.data.site.cv_url and site.data.site.cv_url != "" %}
+      <a href="{{ site.data.site.cv_url }}" class="about__cv reveal magnetic" data-reveal-delay="180" target="_blank" rel="noopener">CV</a>
+    {% endif %}
+  </div>
+</div>

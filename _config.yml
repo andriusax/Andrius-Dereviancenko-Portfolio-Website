@@ -1,0 +1,42 @@
+title: Andrius Dereviancenko
+tagline: Web Developer
+description: >-
+  Portfolio of Andrius Dereviancenko, a web developer based in Amsterdam,
+  open to working with people anywhere in the world.
+url: ""
+baseurl: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+sass:
+  sass_dir: _sass
+  style: compressed
+
+collections:
+  projects:
+    output: true
+    permalink: /work/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - ".pages.yml"
+  - CLAUDE.md
+
+# Pages CMS writes uploaded media here (see .pages.yml) — keep in sync if that changes.
+media_folder: assets/images/uploads

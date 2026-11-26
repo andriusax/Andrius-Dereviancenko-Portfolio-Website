@@ -1,0 +1,19 @@
+---
+layout: default
+title: Contact
+permalink: /contact/
+---
+<div class="contact">
+  <h1 class="contact__heading reveal">Contact</h1>
+  <hr class="contact__divider">
+  <div class="contact__rows">
+    <div class="contact__row reveal" data-reveal-delay="100">
+      <span class="contact__label">MAIL</span>
+      <a href="mailto:{{ site.data.site.email }}" class="contact__value magnetic">{{ site.data.site.email }}</a>
+    </div>
+    <div class="contact__row reveal" data-reveal-delay="180">
+      <span class="contact__label">SOCIAL MEDIA</span>
+      <a href="{{ site.data.site.instagram_url | default: '#' }}" class="contact__value magnetic" target="_blank" rel="noopener">{{ site.data.site.instagram_label }}</a>
+    </div>
+  </div>
+</div>

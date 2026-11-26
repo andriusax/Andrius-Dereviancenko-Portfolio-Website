@@ -1,0 +1,152 @@
+@use "variables" as *;
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem var(--page-pad);
+  pointer-events: none;
+}
+
+.site-header__logo {
+  pointer-events: auto;
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+  color: var(--color-accent);
+  transition: color 0.6s ease;
+}
+
+// Hamburger <-> close morph. One control, two states — simpler and more
+// predictable than separate open/close icons living in different spots.
+.nav-toggle {
+  pointer-events: auto;
+  position: relative;
+  width: 50px;
+  height: 50px;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.nav-toggle__bar,
+.nav-toggle__bar::before,
+.nav-toggle__bar::after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  height: 3px;
+  background: var(--color-accent);
+  transition: transform 0.35s ease, opacity 0.35s ease, top 0.35s ease, background-color 0.6s ease;
+}
+
+.nav-toggle__bar { top: 50%; transform: translateY(-50%); }
+.nav-toggle__bar::before { top: -10px; }
+.nav-toggle__bar::after { top: 10px; }
+
+.nav-toggle.is-active .nav-toggle__bar { opacity: 0; }
+.nav-toggle.is-active .nav-toggle__bar::before { top: 0; transform: rotate(45deg); }
+.nav-toggle.is-active .nav-toggle__bar::after { top: 0; transform: rotate(-45deg); }
+
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--page-pad);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.5s ease, visibility 0.5s ease, background-color 0.6s ease;
+}
+
+.nav-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.nav-overlay__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-overlay__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.nav-overlay.is-open .nav-overlay__item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@for $i from 1 through 5 {
+  .nav-overlay.is-open .nav-overlay__item:nth-child(#{$i}) {
+    transition-delay: #{$i * 0.07}s;
+  }
+}
+
+.nav-overlay__index {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-accent);
+}
+
+.nav-overlay__link {
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  color: var(--color-accent);
+  transition: opacity 0.2s ease;
+}
+
+.nav-overlay__link:hover,
+.nav-overlay__link:focus-visible {
+  opacity: 0.55;
+}
+
+.nav-overlay__social {
+  margin-top: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease 0.35s, transform 0.5s ease 0.35s;
+}
+
+.nav-overlay.is-open .nav-overlay__social {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav-overlay__social svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--color-accent);
+}
+
+.nav-overlay__social span {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-accent);
+}
+
+@include mobile {
+  .nav-overlay__link {
+    font-size: clamp(2.5rem, 13vw, 3.5rem);
+  }
+}

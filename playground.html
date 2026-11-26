@@ -1,0 +1,62 @@
+---
+layout: default
+title: Animation Playground
+permalink: /playground/
+---
+<div class="container playground">
+  <h1 class="text-hero reveal" style="margin:8rem 0 1rem;">Animation Playground</h1>
+  <p class="text-body reveal" style="max-width:40rem; margin-bottom:4rem;">
+    Working examples of the effects wired into this site, each noting the file that implements it.
+    Not linked from the main nav — this route just lives at <code>/playground/</code> for reference
+    while deciding what stays.
+  </p>
+
+  <section style="margin-bottom:6rem;">
+    <h2 class="text-heading text-accent reveal">1. Grain overlay</h2>
+    <p class="text-body reveal">Running right now across the whole page — look closely at any flat color area. <code>assets/js/fx/grain.js</code> + <code>.grain</code> in <code>_sass/_animations.scss</code>. Same technique (animated noise + <code>mix-blend-mode</code>) found in itssharl.ee's own CSS.</p>
+  </section>
+
+  <section style="margin-bottom:6rem;">
+    <h2 class="text-heading text-accent reveal">2. Custom cursor</h2>
+    <p class="text-body reveal">Move your mouse (desktop only) — the dot eases toward the pointer and swells over links/buttons. <code>assets/js/fx/cursor.js</code>.</p>
+  </section>
+
+  <section style="margin-bottom:6rem;">
+    <h2 class="text-heading text-accent reveal">3. Magnetic buttons</h2>
+    <p class="text-body reveal" style="margin-bottom:2rem;">Hover near this link — it drifts toward the cursor, then springs back. <code>assets/js/fx/magnetic.js</code>.</p>
+    <a href="#" class="hero__cta magnetic" style="font-size:var(--fs-hero); line-height:var(--lh-hero);">magnetic link</a>
+  </section>
+
+  <section style="margin-bottom:6rem;">
+    <h2 class="text-heading text-accent reveal">4. Scroll reveal</h2>
+    <p class="text-body reveal" style="margin-bottom:2rem;">Each block below fades/slides in independently once scrolled into view, staggered with <code>data-reveal-delay</code>. <code>assets/js/fx/reveal.js</code>.</p>
+    <div style="display:flex; flex-direction:column; gap:1rem;">
+      <div class="reveal" data-reveal-delay="0" style="background:var(--color-accent); color:var(--color-bg); padding:2rem;">block A</div>
+      <div class="reveal" data-reveal-delay="100" style="background:var(--color-accent); color:var(--color-bg); padding:2rem;">block B</div>
+      <div class="reveal" data-reveal-delay="200" style="background:var(--color-accent); color:var(--color-bg); padding:2rem;">block C</div>
+    </div>
+  </section>
+
+  <section style="margin-bottom:6rem;">
+    <h2 class="text-heading text-accent reveal">5. Clip-path image reveal</h2>
+    <p class="text-body reveal" style="margin-bottom:2rem;">Scroll this into view — it wipes open top-to-bottom instead of fading. Used for work/project imagery. Same <code>reveal.js</code> observer, <code>.clip-reveal</code> class.</p>
+    <div class="clip-reveal" style="aspect-ratio:16/9; max-width:32rem;">
+      {% include placeholder.html label="clip reveal" color="var(--orange)" %}
+    </div>
+  </section>
+
+  <section style="margin-bottom:10rem;">
+    <h2 class="text-heading text-accent reveal">6. Marquee ticker</h2>
+    <p class="text-body reveal" style="margin-bottom:2rem;">Pure CSS infinite scroll, no JS needed — good for a skills list or a status line in an empty footer strip.</p>
+    <div class="marquee">
+      <div class="marquee__track">
+        <span>BUILT WITH JEKYLL</span><span>&bigstar;</span><span>DESIGNED IN FIGMA</span><span>&bigstar;</span><span>BUILT WITH JEKYLL</span><span>&bigstar;</span><span>DESIGNED IN FIGMA</span><span>&bigstar;</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-bottom:10rem;">
+    <h2 class="text-heading text-accent reveal">7. Color theme switch</h2>
+    <p class="text-body reveal">The 4-swatch widget top-left changes <code>--color-bg</code> / <code>--color-accent</code> with a smooth transition — see the theme pairs in <code>_variables.scss</code> and <code>assets/js/color-switcher.js</code>.</p>
+  </section>
+</div>

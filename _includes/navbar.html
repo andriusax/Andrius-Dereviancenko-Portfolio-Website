@@ -1,0 +1,31 @@
+<header class="site-header">
+  <a href="{{ '/' | relative_url }}" class="site-header__logo">A.&nbsp;D.</a>
+  <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-overlay">
+    <span class="nav-toggle__bar"></span>
+  </button>
+</header>
+
+<nav class="nav-overlay" id="nav-overlay">
+  <ul class="nav-overlay__list">
+    <li class="nav-overlay__item">
+      <span class="nav-overlay__index">01</span>
+      <a href="{{ '/' | relative_url }}" class="nav-overlay__link">HOME</a>
+    </li>
+    <li class="nav-overlay__item">
+      <span class="nav-overlay__index">02</span>
+      <a href="{{ '/work/' | relative_url }}" class="nav-overlay__link">WORK</a>
+    </li>
+    <li class="nav-overlay__item">
+      <span class="nav-overlay__index">03</span>
+      <a href="{{ '/about/' | relative_url }}" class="nav-overlay__link">ABOUT</a>
+    </li>
+    <li class="nav-overlay__item">
+      <span class="nav-overlay__index">04</span>
+      <a href="{{ '/contact/' | relative_url }}" class="nav-overlay__link">CONTACT</a>
+    </li>
+  </ul>
+  <a class="nav-overlay__social" href="{{ site.data.site.instagram_url | default: '#' }}" target="_blank" rel="noopener">
+    {% include icon-instagram.html %}
+    <span>{{ site.data.site.instagram_label | default: "instagram" }}</span>
+  </a>
+</nav>

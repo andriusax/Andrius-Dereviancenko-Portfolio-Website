@@ -1,0 +1,52 @@
+---
+layout: default
+---
+<article>
+  <div class="project-hero clip-reveal">
+    {% if page.image and page.image != "" %}
+      <img src="{{ page.image | relative_url }}" alt="{{ page.title }} cover">
+    {% else %}
+      {% include placeholder.html label=page.title color="var(--blue)" %}
+    {% endif %}
+  </div>
+
+  <div class="project-body">
+    <a href="{{ '/work/' | relative_url }}" class="project-nav-back reveal">&larr; back to work</a>
+    <h1 class="project-name reveal">{{ page.title }}</h1>
+    <hr class="project-divider">
+
+    <div class="project-meta">
+      {% if page.category and page.category != "" %}
+        <div class="project-meta__row reveal">
+          <span class="project-meta__label">{{ page.category }}</span>
+          <span class="project-meta__value">{{ page.category_description }}</span>
+        </div>
+      {% endif %}
+      {% if page.role and page.role != "" %}
+        <div class="project-meta__row reveal" data-reveal-delay="80">
+          <span class="project-meta__label">{{ page.role }}</span>
+          <span class="project-meta__value">{{ page.role_description }}</span>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="project-description reveal">
+      {{ content }}
+    </div>
+
+    {% if page.external_url and page.external_url != "" %}
+      <a href="{{ page.external_url }}" class="project-link magnetic" target="_blank" rel="noopener">&#8599; view the website</a>
+    {% endif %}
+
+    {% if page.screenshot_caption and page.screenshot_caption != "" %}
+      <span class="project-screenshot-caption reveal">{{ page.screenshot_caption }}</span>
+    {% endif %}
+    <div class="project-screenshot reveal">
+      {% if page.screenshot and page.screenshot != "" %}
+        <img src="{{ page.screenshot | relative_url }}" alt="{{ page.screenshot_caption | default: 'Additional screenshot' }}">
+      {% else %}
+        {% include placeholder.html label="screenshot" color="var(--orange)" %}
+      {% endif %}
+    </div>
+  </div>
+</article>

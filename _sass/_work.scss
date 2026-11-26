@@ -1,0 +1,99 @@
+@use "variables" as *;
+
+.work {
+  display: flex;
+  min-height: 100vh;
+}
+
+// Left-hand image panel that crossfades to the hovered project — desktop only,
+// no hover affordance on touch so mobile just gets the plain list.
+.work__preview {
+  display: none;
+
+  @include desktop {
+    display: block;
+    position: relative;
+    flex: 0 0 46%;
+    align-self: stretch;
+    overflow: hidden;
+    background: var(--screenshot-grey);
+  }
+}
+
+.work__preview-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.work__preview-image.is-active {
+  opacity: 1;
+}
+
+.work__main {
+  flex: 1;
+  padding: 6.5rem var(--page-pad) 3rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  @include desktop {
+    padding: 7.5rem 4rem 3rem;
+  }
+}
+
+.work__heading {
+  color: var(--color-accent);
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  margin-bottom: 2.5rem;
+}
+
+.work-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.work-list__item {
+  padding-top: 1.1rem;
+}
+
+.work-list__divider {
+  border: 0;
+  border-top: var(--divider-weight) solid var(--color-divider);
+  margin: 0 0 1.1rem;
+}
+
+.work-list__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  color: var(--color-accent);
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+  transition: opacity 0.25s ease, padding-left 0.25s ease;
+}
+
+.work-list__category {
+  font-size: var(--fs-nav);
+  line-height: var(--lh-nav);
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.work-list__link:hover,
+.work-list__link:focus-visible {
+  opacity: 0.6;
+
+  @include desktop {
+    padding-left: 0.75rem;
+  }
+}

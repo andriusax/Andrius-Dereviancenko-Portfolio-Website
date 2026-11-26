@@ -1,0 +1,79 @@
+# Pages CMS config (https://pagescms.org) — DRAFT.
+# Andrius said the real admin field list is coming soon; this gives the
+# `projects` collection and `site` settings file a working starting shape
+# so the CMS is usable today. Expect to revise field names/options together.
+
+media:
+  input: assets/images/uploads
+  output: /assets/images/uploads
+
+content:
+  - name: projects
+    label: Work
+    type: collection
+    path: _projects
+    format: yaml-frontmatter
+    view:
+      fields: [title, category, image]
+      sort: [order]
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: order
+        label: Order (controls position in the Work list)
+        type: number
+      - name: image
+        label: Cover image
+        type: image
+      - name: category
+        label: Category
+        type: string
+      - name: category_description
+        label: Category description
+        type: string
+      - name: role
+        label: Role
+        type: string
+      - name: role_description
+        label: Role description
+        type: string
+      - name: external_url
+        label: Live site URL
+        type: string
+      - name: screenshot
+        label: Extra screenshot
+        type: image
+      - name: screenshot_caption
+        label: Screenshot caption
+        type: string
+      - name: short_description
+        label: Short description (used in list/preview)
+        type: text
+      - name: body
+        label: Full description
+        type: rich-text
+
+  - name: site
+    label: Site Settings
+    type: file
+    path: _data/site.yml
+    format: yaml
+    fields:
+      - name: email
+        type: string
+      - name: instagram_label
+        label: Instagram display text
+        type: string
+      - name: instagram_url
+        label: Instagram URL
+        type: string
+      - name: cv_url
+        label: CV / resume file URL
+        type: string
+      - name: about_text
+        label: About paragraph
+        type: text
+      - name: about_photo
+        label: About photo
+        type: image
