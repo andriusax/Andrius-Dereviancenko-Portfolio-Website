@@ -136,6 +136,21 @@
   opacity: 0.55;
 }
 
+// Each nav word carries one stretched letter (the shared "O" in HOME/WORK/
+// ABOUT/CONTACT) that relaxes back to its normal width on hover — the
+// stretch is the resting state, hovering is what calms it down.
+.stretch-letter {
+  display: inline-block;
+  transform: scaleX(1.4);
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.nav-overlay__link:hover .stretch-letter,
+.nav-overlay__link:focus-visible .stretch-letter {
+  transform: scaleX(1);
+}
+
 // WORK gets a submenu. No extra wrapper needed — the sub-wrap is just a
 // third flex child alongside the index number and the word itself, so it
 // inherits the plain .nav-overlay__item row layout the other items use.
