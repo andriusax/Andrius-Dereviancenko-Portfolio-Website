@@ -1,13 +1,12 @@
 ---
-title: "Project One"
-slug: project-one
-order: 1
+title: Project One
 discipline: Web Development
-category: "Category"
-category_description: "Short description about category"
-role: "Role"
-role_description: "Short description about role"
-external_url: ""
-screenshot_caption: "Screenshot Description"
+order: 1
+image: /assets/images/uploads/Home.jpg
+category_description: Short description about category
+role: Role
+role_description: Short description about role
+external_url: https://www.andriusderevi.com/
+screenshot_caption: Screenshot Description
 ---
-Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description
+A full-stack Rails app built as my own musician website and content system. A custom admin panel lets me manage releases, gigs, press and bio without touching code, and the public site updates from the same database. Built with Ruby on Rails and PostgreSQL, deployed on Heroku.
