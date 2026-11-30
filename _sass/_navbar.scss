@@ -19,6 +19,46 @@
   transition: color 0.6s ease;
 }
 
+// Groups the theme switcher and the nav toggle together on the right side
+// of the header — .site-header's own space-between only pushes its two
+// direct children apart, so this wrapper is what keeps the sun button
+// sitting immediately left of the hamburger instead of drifting to the
+// middle of the row.
+.site-header__controls {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// Anchors the color-switcher dropdown so it can be positioned absolutely
+// right under the sun button regardless of viewport size.
+.theme-switcher {
+  position: relative;
+}
+
+.theme-toggle {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  opacity: 0.8;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  color: var(--color-accent);
+  transition: opacity 0.3s ease, background-color 0.3s ease, color 0.6s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  opacity: 1;
+}
+
+.theme-toggle.is-active {
+  opacity: 1;
+  background: color-mix(in srgb, var(--color-ink) 7%, transparent);
+}
+
 // Hamburger <-> close morph. One control, two states — simpler and more
 // predictable than separate open/close icons living in different spots.
 .nav-toggle {

@@ -1,8 +1,11 @@
 // 4-swatch background/accent theme switcher (see .color-switcher in
 // _color-switcher.scss and the theme pairs in _variables.scss). Persists
-// the choice in localStorage so it survives a reload.
+// the choice in localStorage so it survives a reload. The picker itself
+// lives hidden under the sun button (.theme-toggle) and slides out on click.
 (() => {
   const root = document.documentElement;
+  const themeSwitcher = document.querySelector(".theme-switcher");
+  const themeToggle = document.querySelector(".theme-toggle");
   const swatches = document.querySelectorAll(".color-switcher__swatch");
   if (!swatches.length) return;
 
@@ -39,4 +42,25 @@
       }
     });
   });
+
+  if (themeSwitcher && themeToggle) {
+    const setOpen = (open) => {
+      themeSwitcher.classList.toggle("is-open", open);
+      themeToggle.classList.toggle("is-active", open);
+      themeToggle.setAttribute("aria-expanded", String(open));
+    };
+
+    themeToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setOpen(!themeSwitcher.classList.contains("is-open"));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!themeSwitcher.contains(e.target)) setOpen(false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+  }
 })();

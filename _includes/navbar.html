@@ -1,8 +1,16 @@
 <header class="site-header">
   <a href="{{ '/' | relative_url }}" class="site-header__logo">A.&nbsp;D.</a>
-  <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-overlay">
-    <span class="nav-toggle__bar"></span>
-  </button>
+  <div class="site-header__controls">
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="Open color picker" aria-expanded="false" aria-controls="color-switcher">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      {% include color-switcher.html %}
+    </div>
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-overlay">
+      <span class="nav-toggle__bar"></span>
+    </button>
+  </div>
 </header>
 
 <nav class="nav-overlay" id="nav-overlay">

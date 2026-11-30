@@ -1,10 +1,12 @@
 @use "variables" as *;
 
+// Lives under the sun button (.theme-toggle) in the header, not floating
+// permanently — hidden by default, slides out on click via .is-open.
 .color-switcher {
-  position: fixed;
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
   z-index: 30;
-  left: var(--page-pad);
-  bottom: var(--page-pad);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -14,31 +16,17 @@
   -webkit-backdrop-filter: blur(8px);
   border-radius: 999px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
-  transition: background-color 0.6s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-}
-
-.color-switcher:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
-}
-
-.color-switcher__hint {
-  position: absolute;
-  bottom: calc(100% + 0.7rem);
-  left: 0.3rem;
-  white-space: nowrap;
-  font-size: var(--fs-nav);
-  line-height: var(--lh-nav);
-  color: var(--color-ink);
   opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  pointer-events: none;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0s linear 0.3s, background-color 0.6s ease;
 }
 
-.color-switcher:hover .color-switcher__hint {
-  opacity: 0.6;
+.theme-switcher.is-open .color-switcher {
+  opacity: 1;
+  visibility: visible;
   transform: translateY(0);
+  transition: opacity 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.6s ease;
 }
 
 .color-switcher__swatch {
@@ -48,7 +36,6 @@
   border-radius: 50%;
   border: 0;
   cursor: pointer;
-  animation: swatch-breathe 3.6s ease-in-out infinite;
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
 
   @include desktop {
@@ -57,14 +44,18 @@
   }
 }
 
-.color-switcher__swatch:nth-of-type(1) { animation-delay: 0s; }
-.color-switcher__swatch:nth-of-type(2) { animation-delay: 0.3s; }
-.color-switcher__swatch:nth-of-type(3) { animation-delay: 0.6s; }
-.color-switcher__swatch:nth-of-type(4) { animation-delay: 0.9s; }
+// Breathing idle animation only runs once the picker is actually open —
+// no point animating something that's invisible, and it avoids the
+// "fully remove the animation on hover" dance fighting a hidden element.
+.theme-switcher.is-open .color-switcher__swatch {
+  animation: swatch-breathe 3.6s ease-in-out infinite;
+}
 
-// Fully remove (not just pause) the breathing animation on hover/focus so the
-// bouncier transform below can actually take over the `transform` property —
-// a paused keyframe animation still wins the cascade over a plain rule.
+.theme-switcher.is-open .color-switcher__swatch:nth-of-type(1) { animation-delay: 0s; }
+.theme-switcher.is-open .color-switcher__swatch:nth-of-type(2) { animation-delay: 0.3s; }
+.theme-switcher.is-open .color-switcher__swatch:nth-of-type(3) { animation-delay: 0.6s; }
+.theme-switcher.is-open .color-switcher__swatch:nth-of-type(4) { animation-delay: 0.9s; }
+
 .color-switcher__swatch:hover,
 .color-switcher__swatch:focus-visible {
   animation: none;
