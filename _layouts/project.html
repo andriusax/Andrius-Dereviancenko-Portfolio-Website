@@ -11,7 +11,17 @@ layout: default
   </div>
 
   <div class="project-body">
-    <a href="{{ '/work/' | relative_url }}" class="project-nav-back reveal">&larr; back to work</a>
+    {% if page.discipline and page.discipline != "" %}
+      {% assign discipline_slug = page.discipline | slugify %}
+      {% assign back_url = "/work/" | append: discipline_slug | append: "/" %}
+    {% else %}
+      {% assign back_url = "/work/" %}
+    {% endif %}
+    <a href="{{ back_url | relative_url }}" class="project-nav-back reveal">&larr; back to {{ page.discipline | default: "work" }}</a>
+
+    {% if page.discipline and page.discipline != "" %}
+      <span class="project-discipline reveal">{{ page.discipline }}</span>
+    {% endif %}
     <h1 class="project-name reveal">{{ page.title }}</h1>
     <hr class="project-divider">
 

@@ -14,14 +14,20 @@ content:
     path: _projects
     format: yaml-frontmatter
     view:
-      fields: [title, category, image]
+      fields: [title, discipline, category, image]
       sort: [order]
     fields:
       - name: title
         type: string
         required: true
+      - name: discipline
+        label: Discipline
+        type: select
+        required: true
+        options:
+          values: ["Web Development", "Audio"]
       - name: order
-        label: Order (controls position in the Work list)
+        label: Order (controls position within its discipline's Work list)
         type: number
       - name: image
         label: Cover image

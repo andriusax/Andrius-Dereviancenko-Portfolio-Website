@@ -2,6 +2,7 @@
 title: "Project Five"
 slug: project-five
 order: 5
+discipline: Audio
 category: "Category"
 category_description: "Short description about category"
 role: "Role"

@@ -30,6 +30,16 @@
   }
 }
 
+.project-discipline {
+  display: inline-block;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  font-size: var(--fs-nav);
+  line-height: var(--lh-nav);
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+}
+
 .project-name {
   color: var(--color-accent);
   font-size: var(--fs-hero);

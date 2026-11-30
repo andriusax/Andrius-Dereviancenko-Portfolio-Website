@@ -2,6 +2,7 @@
 title: "Project Four"
 slug: project-four
 order: 4
+discipline: Web Development
 category: "Category"
 category_description: "Short description about category"
 role: "Role"

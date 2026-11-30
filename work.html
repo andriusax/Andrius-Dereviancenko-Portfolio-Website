@@ -3,37 +3,10 @@ layout: default
 title: Work
 permalink: /work/
 ---
-{% assign projects = site.projects | sort: "order" %}
-<div class="work">
-  <div class="work__preview">
-    {% for project in projects %}
-      {% if project.image and project.image != "" %}
-        <img
-          class="work__preview-image{% if forloop.first %} is-active{% endif %}"
-          data-project="{{ project.slug }}"
-          src="{{ project.image | relative_url }}"
-          alt=""
-        >
-      {% else %}
-        <div class="work__preview-image{% if forloop.first %} is-active{% endif %}" data-project="{{ project.slug }}">
-          {% include placeholder.html label=project.title color="var(--blue)" %}
-        </div>
-      {% endif %}
-    {% endfor %}
-  </div>
-
-  <div class="work__main">
-    <h1 class="work__heading reveal">WORK</h1>
-    <ul class="work-list">
-      {% for project in projects %}
-        <li class="work-list__item reveal" data-reveal-delay="{{ forloop.index0 | times: 50 }}">
-          <hr class="work-list__divider">
-          <a href="{{ project.url | relative_url }}" class="work-list__link" data-project="{{ project.slug }}">
-            {{ project.title }}
-            <span class="work-list__category">{{ project.category }}</span>
-          </a>
-        </li>
-      {% endfor %}
-    </ul>
+<div class="work-chooser">
+  <h1 class="work-chooser__heading reveal">WORK</h1>
+  <div class="work-chooser__options">
+    <a href="{{ '/work/web-development/' | relative_url }}" class="work-chooser__option magnetic reveal">Web Development</a>
+    <a href="{{ '/work/audio/' | relative_url }}" class="work-chooser__option magnetic reveal" data-reveal-delay="100">Audio</a>
   </div>
 </div>

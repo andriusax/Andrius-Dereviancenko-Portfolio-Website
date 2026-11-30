@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{% assign projects = site.projects | where: "discipline", page.discipline | sort: "order" %}
+<div class="work">
+  <div class="work__preview">
+    {% for project in projects %}
+      {% if project.image and project.image != "" %}
+        <img
+          class="work__preview-image{% if forloop.first %} is-active{% endif %}"
+          data-project="{{ project.slug }}"
+          src="{{ project.image | relative_url }}"
+          alt=""
+        >
+      {% else %}
+        <div class="work__preview-image{% if forloop.first %} is-active{% endif %}" data-project="{{ project.slug }}">
+          {% include placeholder.html label=project.title color="var(--blue)" %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="work__main">
+    <a href="{{ '/work/' | relative_url }}" class="project-nav-back reveal">&larr; back</a>
+    <h1 class="work__heading reveal">{{ page.title }}</h1>
+    <ul class="work-list">
+      {% for project in projects %}
+        <li class="work-list__item reveal" data-reveal-delay="{{ forloop.index0 | times: 50 }}">
+          <hr class="work-list__divider">
+          <a href="{{ project.url | relative_url }}" class="work-list__link" data-project="{{ project.slug }}">
+            {{ project.title }}
+            <span class="work-list__category">{{ project.category }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    {% if projects.size == 0 %}
+      <p class="text-body reveal">Nothing here yet.</p>
+    {% endif %}
+  </div>
+</div>
