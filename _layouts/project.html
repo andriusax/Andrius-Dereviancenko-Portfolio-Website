@@ -26,16 +26,22 @@ layout: default
     <hr class="project-divider">
 
     <div class="project-meta">
-      {% if page.category and page.category != "" %}
+      {% assign has_category = false %}
+      {% if page.category and page.category != "" %}{% assign has_category = true %}{% endif %}
+      {% if page.category_description and page.category_description != "" %}{% assign has_category = true %}{% endif %}
+      {% if has_category %}
         <div class="project-meta__row reveal">
-          <span class="project-meta__label">{{ page.category }}</span>
-          <span class="project-meta__value">{{ page.category_description }}</span>
+          {% if page.category and page.category != "" %}<span class="project-meta__label">{{ page.category }}</span>{% endif %}
+          {% if page.category_description and page.category_description != "" %}<span class="project-meta__value">{{ page.category_description }}</span>{% endif %}
         </div>
       {% endif %}
-      {% if page.role and page.role != "" %}
+      {% assign has_role = false %}
+      {% if page.role and page.role != "" %}{% assign has_role = true %}{% endif %}
+      {% if page.role_description and page.role_description != "" %}{% assign has_role = true %}{% endif %}
+      {% if has_role %}
         <div class="project-meta__row reveal" data-reveal-delay="80">
-          <span class="project-meta__label">{{ page.role }}</span>
-          <span class="project-meta__value">{{ page.role_description }}</span>
+          {% if page.role and page.role != "" %}<span class="project-meta__label">{{ page.role }}</span>{% endif %}
+          {% if page.role_description and page.role_description != "" %}<span class="project-meta__value">{{ page.role_description }}</span>{% endif %}
         </div>
       {% endif %}
     </div>
