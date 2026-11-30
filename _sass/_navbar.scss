@@ -187,12 +187,26 @@
   inset: 0;
 }
 
+// Split into two elements on purpose: .stretch-letter only reserves
+// horizontal space (the push effect), .stretch-letter__glyph only scales
+// the character visually. Combining both jobs in one element (width +
+// scaleX together) meant scaleX magnified whatever empty centering-padding
+// text-align:center left inside the wider resting box — so the resting
+// state had a visibly bigger gap than the snug hover state, where the box
+// is already close to the glyph's natural size. Scaling only the small
+// inner glyph means there's no padding inside it to get magnified.
 .stretch-letter {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: var(--nav-stretch-width);
-  text-align: center;
-  transform: scaleX(1.8);
-  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.stretch-letter__glyph {
+  display: inline-block;
+  transform: scaleX(2.6);
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .nav-overlay__link:hover .stretch-letter,
@@ -200,6 +214,19 @@
 .nav-overlay__sublink:hover .stretch-letter,
 .nav-overlay__sublink:focus-visible .stretch-letter {
   width: 0.75em;
+}
+
+// Lowercase letters (the sublinks only use lowercase o/u) sit narrower
+// within the em-box than the uppercase main-word letters do, so they need
+// more scale to fill the same reserved width without a residual gap.
+.nav-overlay__sublink .stretch-letter__glyph {
+  transform: scaleX(3.4);
+}
+
+.nav-overlay__link:hover .stretch-letter__glyph,
+.nav-overlay__link:focus-visible .stretch-letter__glyph,
+.nav-overlay__sublink:hover .stretch-letter__glyph,
+.nav-overlay__sublink:focus-visible .stretch-letter__glyph {
   transform: scaleX(1);
 }
 
