@@ -1,5 +1,5 @@
 ---
-title: Project One
+title: Rails CMS for Working Musicians
 discipline: Web Development
 order: 1
 image: /assets/images/uploads/Home.jpg
