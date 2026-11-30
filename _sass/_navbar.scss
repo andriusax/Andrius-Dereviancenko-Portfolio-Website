@@ -183,7 +183,7 @@
 // see .stretch-letter__glyph below.
 .nav-overlay__link {
   position: relative;
-  font-size: 4.5rem;
+  font-size: 5.5rem;
   line-height: var(--lh-hero);
   text-shadow: 1.5px 0 0 currentColor, -1.5px 0 0 currentColor;
   color: var(--color-accent);
@@ -430,6 +430,6 @@
 
 @include mobile {
   .nav-overlay__link {
-    font-size: clamp(2.5rem, 15vw, 4.5rem);
+    font-size: clamp(2.5rem, 15vw, 5.5rem);
   }
 }
