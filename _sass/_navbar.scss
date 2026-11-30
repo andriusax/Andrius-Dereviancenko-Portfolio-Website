@@ -127,16 +127,16 @@
 // Bigger than --fs-hero on purpose — this is a nav-only emphasis size, not
 // the shared design-system token (that one also drives the Home hero text,
 // page headings, etc., which shouldn't change). Gruppo only ships one
-// weight, so there's no real bold face to switch to; -webkit-text-stroke
-// adds visual weight in a controlled way instead of relying on the
-// browser's synthetic/faux bold, which tends to look mediocre on thin
-// geometric sans fonts. Both properties are inherited, so .stretch-letter
-// and .stretch-letter__glyph pick them up automatically with no extra rule.
+// weight, so font-weight here is synthetic/faux bold — the browser
+// thickens the glyph outline itself, not a separate stroke drawn around
+// it (that's what text-stroke does, and reads as an outline-plus-fill
+// rather than genuine bold). font-weight is inherited, so .stretch-letter
+// and .stretch-letter__glyph pick it up automatically with no extra rule.
 .nav-overlay__link {
   position: relative;
   font-size: 4.5rem;
   line-height: var(--lh-hero);
-  -webkit-text-stroke: 1.2px currentColor;
+  font-weight: 700;
   color: var(--color-accent);
   transition: opacity 0.2s ease;
 }
@@ -212,19 +212,10 @@
   transition: width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-// -webkit-text-stroke-width gets stretched right along with the glyph
-// shape under scaleX — since scaleX only distorts the horizontal axis,
-// the stroke ends up thicker on vertical edges than horizontal ones,
-// anisotropic, and visibly bolder overall than the un-stretched
-// neighbors. Pre-dividing the stroke width by the same scale factor
-// cancels that out for the horizontal axis (the one scaleX actually
-// affects), bringing the glyph's apparent weight back in line with its
-// neighbors instead of looking heavier.
 .stretch-letter__glyph {
   display: inline-block;
   transform: scaleX(2.6);
-  -webkit-text-stroke-width: calc(1.2px / 2.6);
-  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), -webkit-text-stroke-width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .nav-overlay__link:hover .stretch-letter,
@@ -239,7 +230,6 @@
 // more scale to fill the same reserved width without a residual gap.
 .nav-overlay__sublink .stretch-letter__glyph {
   transform: scaleX(3.4);
-  -webkit-text-stroke-width: calc(1.2px / 3.4);
 }
 
 .nav-overlay__link:hover .stretch-letter__glyph,
@@ -247,7 +237,6 @@
 .nav-overlay__sublink:hover .stretch-letter__glyph,
 .nav-overlay__sublink:focus-visible .stretch-letter__glyph {
   transform: scaleX(1);
-  -webkit-text-stroke-width: 1.2px;
 }
 
 // WORK gets a submenu. No extra wrapper needed — the sub-wrap is just a
