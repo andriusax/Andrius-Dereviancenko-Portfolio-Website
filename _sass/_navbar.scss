@@ -292,11 +292,19 @@
   width: 0.75em;
 }
 
-// Lowercase letters (the sublinks only use lowercase o/u) sit narrower
-// within the em-box than the uppercase main-word letters do, so they need
-// more scale to fill the same reserved width without a residual gap.
+// Sublinks reserve a smaller width than the main words (1.6em was tuned
+// for the big 4.5rem uppercase letters; at the sublinks' much smaller
+// subheading size, filling that same 1.6em needed scaleX(3.4), which
+// squashed the small lowercase o/u into a flat, pancake-like oval —
+// visibly disproportionate rather than just "wide". A smaller reserved
+// width needs much less scale to fill cleanly.
+.nav-overlay__sublink .nav-overlay__ghost-letter,
+.nav-overlay__sublink .stretch-letter {
+  width: 1.15em;
+}
+
 .nav-overlay__sublink .stretch-letter__glyph {
-  transform: translateX(2px) scaleX(3.4);
+  transform: translateX(2px) scaleX(2.3);
 }
 
 .nav-overlay__link:hover .stretch-letter__glyph,
