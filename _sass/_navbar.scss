@@ -127,16 +127,22 @@
 // Bigger than --fs-hero on purpose — this is a nav-only emphasis size, not
 // the shared design-system token (that one also drives the Home hero text,
 // page headings, etc., which shouldn't change). Gruppo only ships one
-// weight, so font-weight here is synthetic/faux bold — the browser
-// thickens the glyph outline itself, not a separate stroke drawn around
-// it (that's what text-stroke does, and reads as an outline-plus-fill
-// rather than genuine bold). font-weight is inherited, so .stretch-letter
-// and .stretch-letter__glyph pick it up automatically with no extra rule.
+// weight, so there's no real bold face. font-weight:700 (synthetic bold)
+// and -webkit-text-stroke were both tried and rejected: synthetic bold
+// still thickens the glyph BEFORE the stretched letter's scaleX is
+// applied, so that thickening gets magnified on the horizontal axis only
+// — same anisotropic "looks bolder" problem as the stroke did, just
+// smaller — and font-weight has no continuous value to compensate with
+// the way a px-based property does. text-shadow with a tiny same-color,
+// no-blur horizontal offset is the classic "poor man's bold": it adds
+// fill thickness (not a visible outline/border like text-stroke), and
+// the offset is a real px value, so it CAN be compensated per letter —
+// see .stretch-letter__glyph below.
 .nav-overlay__link {
   position: relative;
   font-size: 4.5rem;
   line-height: var(--lh-hero);
-  font-weight: 700;
+  text-shadow: 0.6px 0 0 currentColor, -0.6px 0 0 currentColor;
   color: var(--color-accent);
   transition: opacity 0.2s ease;
 }
@@ -218,6 +224,17 @@
   transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+// Only the main words carry the text-shadow "bold" (sublinks are plain
+// weight, so there's nothing to compensate there). Dividing the shadow
+// offset by the same factor the glyph is scaled by cancels the
+// horizontal-axis magnification back out, so the stretched letter's
+// fill thickness matches its un-stretched neighbors instead of reading
+// bolder than them.
+.nav-overlay__link .stretch-letter__glyph {
+  text-shadow: calc(0.6px / 2.6) 0 0 currentColor, calc(-0.6px / 2.6) 0 0 currentColor;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), text-shadow 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
 .nav-overlay__link:hover .stretch-letter,
 .nav-overlay__link:focus-visible .stretch-letter,
 .nav-overlay__sublink:hover .stretch-letter,
@@ -233,7 +250,11 @@
 }
 
 .nav-overlay__link:hover .stretch-letter__glyph,
-.nav-overlay__link:focus-visible .stretch-letter__glyph,
+.nav-overlay__link:focus-visible .stretch-letter__glyph {
+  transform: scaleX(1);
+  text-shadow: 0.6px 0 0 currentColor, -0.6px 0 0 currentColor;
+}
+
 .nav-overlay__sublink:hover .stretch-letter__glyph,
 .nav-overlay__sublink:focus-visible .stretch-letter__glyph {
   transform: scaleX(1);
