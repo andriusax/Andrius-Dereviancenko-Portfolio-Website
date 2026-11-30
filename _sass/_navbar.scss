@@ -136,6 +136,79 @@
   opacity: 0.55;
 }
 
+// WORK gets a submenu — it's the only item that needs to stack a row
+// (index + word + chevron) on top of a collapsible sublist, so only this
+// item overrides the plain baseline-row layout the others keep.
+.nav-overlay__item--work {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.nav-overlay__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.nav-overlay__parent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-overlay__chevron {
+  width: 0.55em;
+  height: 0.55em;
+  color: var(--color-accent);
+  transition: transform 0.3s ease;
+}
+
+.nav-overlay__parent[aria-expanded="true"] .nav-overlay__chevron {
+  transform: rotate(180deg);
+}
+
+// CSS-grid accordion: animating to an intrinsic height (`auto`) isn't
+// possible with max-height/transition, but a 0fr -> 1fr grid-template-rows
+// transition fakes it smoothly without any JS height measuring.
+.nav-overlay__sub-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.4s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0.4s;
+}
+
+.nav-overlay__item--work.is-expanded .nav-overlay__sub-wrap {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.nav-overlay__sublist {
+  overflow: hidden;
+  min-height: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0.3rem 0 0.4rem 1.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.nav-overlay__sublink {
+  display: inline-block;
+  color: var(--color-accent);
+  opacity: 0.7;
+  font-size: var(--fs-subheading);
+  line-height: var(--lh-subheading);
+  transition: opacity 0.2s ease;
+}
+
+.nav-overlay__sublink:hover,
+.nav-overlay__sublink:focus-visible {
+  opacity: 1;
+}
+
 .nav-overlay__social {
   margin-top: 2.5rem;
   display: inline-flex;

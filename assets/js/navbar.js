@@ -16,9 +16,23 @@
     setOpen(!overlay.classList.contains("is-open"));
   });
 
-  overlay.querySelectorAll("a").forEach((link) => {
+  // Every real link closes the overlay on click — except the WORK parent
+  // link, which toggles its submenu open instead of navigating straight to
+  // the fallback /work/ chooser page.
+  overlay.querySelectorAll("a:not(.nav-overlay__parent)").forEach((link) => {
     link.addEventListener("click", () => setOpen(false));
   });
+
+  const workParent = overlay.querySelector(".nav-overlay__parent");
+  const workItem = workParent?.closest(".nav-overlay__item--work");
+
+  if (workParent && workItem) {
+    workParent.addEventListener("click", (e) => {
+      e.preventDefault();
+      const expanded = workItem.classList.toggle("is-expanded");
+      workParent.setAttribute("aria-expanded", String(expanded));
+    });
+  }
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") setOpen(false);

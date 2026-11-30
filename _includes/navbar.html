@@ -11,9 +11,22 @@
       <span class="nav-overlay__index">01</span>
       <a href="{{ '/' | relative_url }}" class="nav-overlay__link">HOME</a>
     </li>
-    <li class="nav-overlay__item">
-      <span class="nav-overlay__index">02</span>
-      <a href="{{ '/work/' | relative_url }}" class="nav-overlay__link">WORK</a>
+    <li class="nav-overlay__item nav-overlay__item--work">
+      <div class="nav-overlay__row">
+        <span class="nav-overlay__index">02</span>
+        <a href="{{ '/work/' | relative_url }}" class="nav-overlay__link nav-overlay__parent" aria-expanded="false" aria-controls="work-submenu">
+          WORK
+          <svg class="nav-overlay__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          </svg>
+        </a>
+      </div>
+      <div class="nav-overlay__sub-wrap">
+        <ul class="nav-overlay__sublist" id="work-submenu">
+          <li><a href="{{ '/work/web-development/' | relative_url }}" class="nav-overlay__sublink">Web Development</a></li>
+          <li><a href="{{ '/work/audio/' | relative_url }}" class="nav-overlay__sublink">Audio</a></li>
+        </ul>
+      </div>
     </li>
     <li class="nav-overlay__item">
       <span class="nav-overlay__index">03</span>
