@@ -5,9 +5,7 @@ order: 1
 image: /assets/images/uploads/Home.jpg
 category_description: Full-stack web development (Ruby on Rails CMS)
 role: Role
-role_description: >-
-  Sole developer. I designed, built and deployed the whole thing: database
-  structure, Rails backend, custom admin panel, front end and Heroku deployment.
+role_description: Sole developer. Design, build and deployment.
 external_url: https://www.andriusderevi.com/
 screenshot_caption: Screenshot Description
 ---
