@@ -137,17 +137,22 @@
 }
 
 // Each nav word carries one stretched letter (the shared "O" in HOME/WORK/
-// ABOUT/CONTACT) that relaxes back to its normal width on hover — the
-// stretch is the resting state, hovering is what calms it down.
+// ABOUT/CONTACT) that relaxes back to normal on hover — the stretch is the
+// resting state, hovering is what calms it down. Animating `width` (not
+// just `transform`) is what makes the rest of the word actually shift
+// aside to make room, instead of the letter just overlapping its
+// neighbors as a pure transform:scaleX did.
 .stretch-letter {
   display: inline-block;
-  transform: scaleX(1.4);
-  transform-origin: center;
-  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  width: 1.6em;
+  text-align: center;
+  transform: scaleX(1.8);
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .nav-overlay__link:hover .stretch-letter,
 .nav-overlay__link:focus-visible .stretch-letter {
+  width: 0.75em;
   transform: scaleX(1);
 }
 
