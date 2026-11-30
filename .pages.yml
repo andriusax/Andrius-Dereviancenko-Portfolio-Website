@@ -75,8 +75,10 @@ content:
         label: Instagram URL
         type: string
       - name: cv_url
-        label: CV / resume file URL
-        type: string
+        label: CV / resume file
+        type: file
+        options:
+          path: assets/files
       - name: about_text
         label: About paragraph
         type: text
