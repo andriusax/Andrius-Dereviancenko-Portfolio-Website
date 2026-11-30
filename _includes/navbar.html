@@ -9,30 +9,62 @@
   <ul class="nav-overlay__list">
     <li class="nav-overlay__item">
       <span class="nav-overlay__index">01</span>
-      <a href="{{ '/' | relative_url }}" class="nav-overlay__link"><span class="stretch-letter">H</span>OME</a>
+      <a href="{{ '/' | relative_url }}" class="nav-overlay__link">
+        <span class="nav-overlay__word-wrap">
+          <span class="nav-overlay__ghost" aria-hidden="true"><span class="nav-overlay__ghost-letter">H</span>OME</span>
+          <span class="nav-overlay__visible"><span class="stretch-letter">H</span>OME</span>
+        </span>
+      </a>
     </li>
     <li class="nav-overlay__item nav-overlay__item--work">
       <span class="nav-overlay__index">02</span>
       <a href="{{ '/work/' | relative_url }}" class="nav-overlay__link nav-overlay__parent" aria-expanded="false" aria-controls="work-submenu">
-        W<span class="stretch-letter">O</span>RK
+        <span class="nav-overlay__word-wrap">
+          <span class="nav-overlay__ghost" aria-hidden="true">W<span class="nav-overlay__ghost-letter">O</span>RK</span>
+          <span class="nav-overlay__visible">W<span class="stretch-letter">O</span>RK</span>
+        </span>
         <svg class="nav-overlay__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <polyline points="6 9 12 15 18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
         </svg>
       </a>
       <div class="nav-overlay__sub-wrap">
         <ul class="nav-overlay__sublist" id="work-submenu">
-          <li><a href="{{ '/work/web-development/' | relative_url }}" class="nav-overlay__sublink">Web Devel<span class="stretch-letter">o</span>pment</a></li>
-          <li><a href="{{ '/work/audio/' | relative_url }}" class="nav-overlay__sublink">A<span class="stretch-letter">u</span>dio</a></li>
+          <li>
+            <a href="{{ '/work/web-development/' | relative_url }}" class="nav-overlay__sublink">
+              <span class="nav-overlay__word-wrap">
+                <span class="nav-overlay__ghost" aria-hidden="true">Web Devel<span class="nav-overlay__ghost-letter">o</span>pment</span>
+                <span class="nav-overlay__visible">Web Devel<span class="stretch-letter">o</span>pment</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ '/work/audio/' | relative_url }}" class="nav-overlay__sublink">
+              <span class="nav-overlay__word-wrap">
+                <span class="nav-overlay__ghost" aria-hidden="true">A<span class="nav-overlay__ghost-letter">u</span>dio</span>
+                <span class="nav-overlay__visible">A<span class="stretch-letter">u</span>dio</span>
+              </span>
+            </a>
+          </li>
         </ul>
       </div>
     </li>
     <li class="nav-overlay__item">
       <span class="nav-overlay__index">03</span>
-      <a href="{{ '/about/' | relative_url }}" class="nav-overlay__link">ABO<span class="stretch-letter">U</span>T</a>
+      <a href="{{ '/about/' | relative_url }}" class="nav-overlay__link">
+        <span class="nav-overlay__word-wrap">
+          <span class="nav-overlay__ghost" aria-hidden="true">ABO<span class="nav-overlay__ghost-letter">U</span>T</span>
+          <span class="nav-overlay__visible">ABO<span class="stretch-letter">U</span>T</span>
+        </span>
+      </a>
     </li>
     <li class="nav-overlay__item">
       <span class="nav-overlay__index">04</span>
-      <a href="{{ '/contact/' | relative_url }}" class="nav-overlay__link"><span class="stretch-letter">C</span>ONTACT</a>
+      <a href="{{ '/contact/' | relative_url }}" class="nav-overlay__link">
+        <span class="nav-overlay__word-wrap">
+          <span class="nav-overlay__ghost" aria-hidden="true"><span class="nav-overlay__ghost-letter">C</span>ONTACT</span>
+          <span class="nav-overlay__visible"><span class="stretch-letter">C</span>ONTACT</span>
+        </span>
+      </a>
     </li>
   </ul>
   <a class="nav-overlay__social" href="{{ site.data.site.instagram_url | default: '#' }}" target="_blank" rel="noopener">

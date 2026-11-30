@@ -151,14 +151,45 @@
 }
 
 // Each nav word carries one stretched letter (the shared "O" in HOME/WORK/
-// ABOUT/CONTACT) that relaxes back to normal on hover — the stretch is the
-// resting state, hovering is what calms it down. Animating `width` (not
-// just `transform`) is what makes the rest of the word actually shift
-// aside to make room, instead of the letter just overlapping its
-// neighbors as a pure transform:scaleX did.
+// ABOUT/CONTACT) that relaxes back to normal on hover. Animating `width`
+// (not just `transform`) is what makes the rest of the word actually shift
+// aside to make room — but that means the WORD's own box shrinks exactly
+// when it's hovered, which is a feedback loop: if the pointer sits in the
+// strip that only exists in the wide state, hovering removes that strip
+// out from under it, un-hovers, the word grows back, re-enters the strip,
+// and it oscillates ("glitches"). The fix is to detect hover against a
+// box that never changes size, not the animating word itself: an
+// invisible "ghost" copy of the word, permanently rendered in its wide
+// state, reserves real layout space (so .nav-overlay__word-wrap's size is
+// always the wide-state size), while the real, animating word sits
+// absolutely positioned on top of it and can shrink freely without ever
+// affecting that reserved footprint.
+:root {
+  --nav-stretch-width: 1.6em;
+}
+
+.nav-overlay__word-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-overlay__ghost {
+  visibility: hidden;
+}
+
+.nav-overlay__ghost-letter {
+  display: inline-block;
+  width: var(--nav-stretch-width);
+}
+
+.nav-overlay__visible {
+  position: absolute;
+  inset: 0;
+}
+
 .stretch-letter {
   display: inline-block;
-  width: 1.6em;
+  width: var(--nav-stretch-width);
   text-align: center;
   transform: scaleX(1.8);
   transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
