@@ -264,14 +264,22 @@
 // translateX listed before scaleX so it applies *after* scaling (CSS
 // composes transform functions right-to-left) — a flat, unscaled nudge
 // to recenter the glyph. Without it the scaled letter sits visibly
-// closer to its left neighbor than its right one (an asymmetry that's
-// always there geometrically, just invisible for H/C since they're the
-// first letter in their word with nothing on the left to compare against).
+// closer to its left neighbor than its right one. A single shared value
+// doesn't work here: each letter's own natural side-bearings differ, and
+// H/C (first letters, nothing on their left) only have a RIGHT neighbor
+// to stay clear of, so the same +6px that recenters O/U between two
+// neighbors pushes H/C straight into the letter after them instead.
+// Tuned per letter rather than shared.
 .stretch-letter__glyph {
   display: inline-block;
   transform: translateX(6px) scaleX(2.6);
   transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
+
+.stretch-letter__glyph--home { transform: translateX(6px) scaleX(2.6); }
+.stretch-letter__glyph--work { transform: translateX(1px) scaleX(2.6); }
+.stretch-letter__glyph--about { transform: translateX(6px) scaleX(2.6); }
+.stretch-letter__glyph--contact { transform: translateX(0px) scaleX(2.6); }
 
 // Only the main words carry the text-shadow "bold" (sublinks are plain
 // weight, so there's nothing to compensate there). Dividing the shadow
