@@ -3,9 +3,22 @@
 # `projects` collection and `site` settings file a working starting shape
 # so the CMS is usable today. Expect to revise field names/options together.
 
+# A field's own `path` has to live inside its library's `input` folder —
+# it can't point somewhere else entirely, which is exactly what the old
+# single-library config + `path: assets/files` on the cv_url field tried
+# to do (and why uploading failed with "Could not upload media"). Two
+# named libraries instead: image fields default to the first one
+# (`images`) with no changes needed; cv_url explicitly points at `documents`.
 media:
-  input: assets/images/uploads
-  output: /assets/images/uploads
+  - name: images
+    input: assets/images/uploads
+    output: /assets/images/uploads
+    categories: [image]
+  - name: documents
+    label: Documents
+    input: assets/files
+    output: /assets/files
+    categories: [document]
 
 content:
   - name: projects
@@ -78,7 +91,8 @@ content:
         label: CV / resume file
         type: file
         options:
-          path: assets/files
+          media: documents
+          extensions: [pdf]
       - name: about_text
         label: About paragraph
         type: text
