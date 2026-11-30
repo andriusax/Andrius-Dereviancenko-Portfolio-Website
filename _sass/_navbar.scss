@@ -136,21 +136,9 @@
   opacity: 0.55;
 }
 
-// WORK gets a submenu — it's the only item that needs to stack a row
-// (index + word + chevron) on top of a collapsible sublist, so only this
-// item overrides the plain baseline-row layout the others keep.
-.nav-overlay__item--work {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-}
-
-.nav-overlay__row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-}
-
+// WORK gets a submenu. No extra wrapper needed — the sub-wrap is just a
+// third flex child alongside the index number and the word itself, so it
+// inherits the plain .nav-overlay__item row layout the other items use.
 .nav-overlay__parent {
   display: inline-flex;
   align-items: center;
@@ -168,31 +156,35 @@
   transform: rotate(180deg);
 }
 
-// CSS-grid accordion: animating to an intrinsic height (`auto`) isn't
-// possible with max-height/transition, but a 0fr -> 1fr grid-template-rows
-// transition fakes it smoothly without any JS height measuring.
+// Slides out to the right of WORK rather than dropping down below it.
+// Same CSS-grid trick as before, just on the inline axis (columns, not
+// rows) so it grows sideways: animating to an intrinsic width (`auto`)
+// isn't possible with transition, but 0fr -> 1fr fakes it smoothly.
 .nav-overlay__sub-wrap {
+  align-self: center;
   display: grid;
-  grid-template-rows: 0fr;
+  grid-template-columns: 0fr;
+  overflow: hidden;
   visibility: hidden;
-  transition: grid-template-rows 0.4s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0.4s;
+  transition: grid-template-columns 0.4s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0.4s;
 }
 
 .nav-overlay__item--work.is-expanded .nav-overlay__sub-wrap {
-  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
   visibility: visible;
-  transition: grid-template-rows 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: grid-template-columns 0.4s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .nav-overlay__sublist {
   overflow: hidden;
-  min-height: 0;
+  min-width: 0;
   list-style: none;
   margin: 0;
-  padding: 0.3rem 0 0.4rem 1.7rem;
+  padding: 0 0 0 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.25rem;
+  white-space: nowrap;
 }
 
 .nav-overlay__sublink {
