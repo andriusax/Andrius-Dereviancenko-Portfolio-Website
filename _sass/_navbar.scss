@@ -218,9 +218,15 @@
   transition: width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+// translateX listed before scaleX so it applies *after* scaling (CSS
+// composes transform functions right-to-left) — a flat, unscaled nudge
+// to recenter the glyph. Without it the scaled letter sits visibly
+// closer to its left neighbor than its right one (an asymmetry that's
+// always there geometrically, just invisible for H/C since they're the
+// first letter in their word with nothing on the left to compare against).
 .stretch-letter__glyph {
   display: inline-block;
-  transform: scaleX(2.6);
+  transform: translateX(6px) scaleX(2.6);
   transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
@@ -246,7 +252,7 @@
 // within the em-box than the uppercase main-word letters do, so they need
 // more scale to fill the same reserved width without a residual gap.
 .nav-overlay__sublink .stretch-letter__glyph {
-  transform: scaleX(3.4);
+  transform: translateX(2px) scaleX(3.4);
 }
 
 .nav-overlay__link:hover .stretch-letter__glyph,
