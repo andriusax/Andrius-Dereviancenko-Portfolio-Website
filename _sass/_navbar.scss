@@ -125,10 +125,24 @@
 }
 
 .nav-overlay__link {
+  position: relative;
   font-size: var(--fs-hero);
   line-height: var(--lh-hero);
   color: var(--color-accent);
   transition: opacity 0.2s ease;
+}
+
+// Extends the hoverable zone 25px past the word's right edge. Approaching
+// from the right (where WORK's submenu appears) triggers hover slightly
+// before the cursor reaches the actual letters — from the left it's
+// untouched, since there's nothing to reach for on that side.
+.nav-overlay__link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 25px;
 }
 
 .nav-overlay__link:hover,
@@ -151,7 +165,9 @@
 }
 
 .nav-overlay__link:hover .stretch-letter,
-.nav-overlay__link:focus-visible .stretch-letter {
+.nav-overlay__link:focus-visible .stretch-letter,
+.nav-overlay__sublink:hover .stretch-letter,
+.nav-overlay__sublink:focus-visible .stretch-letter {
   width: 0.75em;
   transform: scaleX(1);
 }
@@ -172,7 +188,13 @@
   transition: transform 0.3s ease;
 }
 
-.nav-overlay__parent[aria-expanded="true"] .nav-overlay__chevron {
+// Opens on hover/focus, not click — :focus-within covers keyboard users
+// tabbing onto WORK or into the sublinks themselves, and because it's
+// keyed off the whole .nav-overlay__item--work (not just the link), the
+// submenu stays open while the pointer is anywhere within it, including
+// once it's over the revealed sublinks.
+.nav-overlay__item--work:hover .nav-overlay__chevron,
+.nav-overlay__item--work:focus-within .nav-overlay__chevron {
   transform: rotate(180deg);
 }
 
@@ -189,7 +211,8 @@
   transition: grid-template-columns 0.4s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0.4s;
 }
 
-.nav-overlay__item--work.is-expanded .nav-overlay__sub-wrap {
+.nav-overlay__item--work:hover .nav-overlay__sub-wrap,
+.nav-overlay__item--work:focus-within .nav-overlay__sub-wrap {
   grid-template-columns: 1fr;
   visibility: visible;
   transition: grid-template-columns 0.4s cubic-bezier(0.65, 0, 0.35, 1);

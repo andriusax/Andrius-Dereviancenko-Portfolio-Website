@@ -16,22 +16,26 @@
     setOpen(!overlay.classList.contains("is-open"));
   });
 
-  // Every real link closes the overlay on click — except the WORK parent
-  // link, which toggles its submenu open instead of navigating straight to
-  // the fallback /work/ chooser page.
-  overlay.querySelectorAll("a:not(.nav-overlay__parent)").forEach((link) => {
+  // Every link closes the overlay on click, WORK included — its submenu
+  // now opens on hover/focus (pure CSS, see _navbar.scss), so clicking the
+  // word itself just navigates to the /work/ fallback page like any other link.
+  overlay.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => setOpen(false));
   });
 
-  const workParent = overlay.querySelector(".nav-overlay__parent");
-  const workItem = workParent?.closest(".nav-overlay__item--work");
+  // Submenu open/closed state is driven entirely by CSS :hover/:focus-within;
+  // this only keeps aria-expanded in sync for screen readers.
+  const workItem = overlay.querySelector(".nav-overlay__item--work");
+  const workParent = workItem?.querySelector(".nav-overlay__parent");
 
-  if (workParent && workItem) {
-    workParent.addEventListener("click", (e) => {
-      e.preventDefault();
-      const expanded = workItem.classList.toggle("is-expanded");
-      workParent.setAttribute("aria-expanded", String(expanded));
-    });
+  if (workItem && workParent) {
+    const syncExpanded = () => {
+      workParent.setAttribute("aria-expanded", String(workItem.matches(":hover, :focus-within")));
+    };
+    workItem.addEventListener("mouseenter", syncExpanded);
+    workItem.addEventListener("mouseleave", syncExpanded);
+    workItem.addEventListener("focusin", syncExpanded);
+    workItem.addEventListener("focusout", syncExpanded);
   }
 
   document.addEventListener("keydown", (e) => {
