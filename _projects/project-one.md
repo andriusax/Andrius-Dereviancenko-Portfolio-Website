@@ -2,7 +2,7 @@
 title: Rails CMS for Working Musicians
 discipline: Web Development
 order: 1
-image: /assets/images/uploads/Hero.jpg
+image: /assets/images/uploads/www.andriusderevi.com_ (1).png
 category_description: Full-stack web development (Ruby on Rails CMS)
 role: Role
 role_description: Sole developer. Design, build and deployment.
