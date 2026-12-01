@@ -45,6 +45,11 @@ content:
       - name: image
         label: Cover image
         type: image
+      - name: image_position
+        label: Cover image crop position (which part stays visible when cropped)
+        type: select
+        options:
+          values: ["center", "top", "bottom", "left", "right", "top left", "top right", "bottom left", "bottom right"]
       - name: category
         label: Category
         type: string

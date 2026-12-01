@@ -4,7 +4,7 @@ layout: default
 <article>
   <div class="project-hero clip-reveal">
     {% if page.image and page.image != "" %}
-      <img src="{{ page.image | relative_url }}" alt="{{ page.title }} cover">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.title }} cover" style="object-position: {{ page.image_position | default: 'top' }};">
     {% else %}
       {% include placeholder.html label=page.title color="var(--blue)" %}
     {% endif %}

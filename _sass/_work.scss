@@ -16,10 +16,13 @@
     flex: 0 0 46%;
     align-self: stretch;
     overflow: hidden;
-    background: var(--screenshot-grey);
   }
 }
 
+// Full-bleed crossfade panel, filling the preview column top to bottom.
+// Needs a tall/portrait source screenshot (full-page capture, not a single
+// viewport) — object-position keeps the top (logo/nav/hero) in frame and
+// crops off whatever runs past the bottom instead of the sides.
 .work__preview-image {
   position: absolute;
   inset: 0;

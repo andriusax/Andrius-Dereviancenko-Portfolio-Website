@@ -10,6 +10,7 @@ layout: default
           class="work__preview-image{% if forloop.first %} is-active{% endif %}"
           data-project="{{ project.slug }}"
           src="{{ project.image | relative_url }}"
+          style="object-position: {{ project.image_position | default: 'top' }};"
           alt=""
         >
       {% else %}
