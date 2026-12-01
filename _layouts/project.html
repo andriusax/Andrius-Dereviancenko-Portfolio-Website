@@ -2,9 +2,16 @@
 layout: default
 ---
 <article>
+  {% if page.hero_image and page.hero_image != "" %}
+    {% assign hero_image = page.hero_image %}
+    {% assign hero_position = page.hero_image_position | default: 'center' %}
+  {% else %}
+    {% assign hero_image = page.image %}
+    {% assign hero_position = page.image_position | default: 'center' %}
+  {% endif %}
   <div class="project-hero clip-reveal">
-    {% if page.image and page.image != "" %}
-      <img src="{{ page.image | relative_url }}" alt="{{ page.title }} cover" style="object-position: {{ page.image_position | default: 'top' }};">
+    {% if hero_image and hero_image != "" %}
+      <img src="{{ hero_image | relative_url }}" alt="{{ page.title }} cover" style="object-position: {{ hero_position }};">
     {% else %}
       {% include placeholder.html label=page.title color="var(--blue)" %}
     {% endif %}
