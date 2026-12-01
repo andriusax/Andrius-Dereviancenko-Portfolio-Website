@@ -74,7 +74,7 @@ content:
         label: Live site URL
         type: string
       - name: screenshots
-        label: "Extra screenshots — add one entry per screenshot, each ultra-wide (~4.3:1), e.g. ~1920×440px"
+        label: "Extra screenshots — add one entry per screenshot. Any shape/size works, each displays in full at its own natural proportions."
         type: object
         list: true
         fields:
