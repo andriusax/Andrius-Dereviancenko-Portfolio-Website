@@ -61,15 +61,24 @@ layout: default
       <a href="{{ page.external_url }}" class="project-link magnetic" target="_blank" rel="noopener">&#8599; view the website</a>
     {% endif %}
 
-    {% if page.screenshot_caption and page.screenshot_caption != "" %}
-      <span class="project-screenshot-caption reveal">{{ page.screenshot_caption }}</span>
+    {% if page.screenshots and page.screenshots.size > 0 %}
+      {% for shot in page.screenshots %}
+        <div class="project-screenshot-block">
+          {% if shot.caption and shot.caption != "" %}
+            <span class="project-screenshot-caption reveal">{{ shot.caption }}</span>
+          {% endif %}
+          <div class="project-screenshot reveal">
+            {% if shot.image and shot.image != "" %}
+              <img src="{{ shot.image | relative_url }}" alt="{{ shot.caption | default: 'Additional screenshot' }}">
+            {% else %}
+              {% include placeholder.html label="screenshot" color="var(--orange)" %}
+            {% endif %}
+          </div>
+          {% if shot.description and shot.description != "" %}
+            <p class="project-screenshot-description reveal">{{ shot.description }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
     {% endif %}
-    <div class="project-screenshot reveal">
-      {% if page.screenshot and page.screenshot != "" %}
-        <img src="{{ page.screenshot | relative_url }}" alt="{{ page.screenshot_caption | default: 'Additional screenshot' }}">
-      {% else %}
-        {% include placeholder.html label="screenshot" color="var(--orange)" %}
-      {% endif %}
-    </div>
   </div>
 </article>

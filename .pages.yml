@@ -73,12 +73,20 @@ content:
       - name: external_url
         label: Live site URL
         type: string
-      - name: screenshot
-        label: "Extra screenshot — ultra-wide strip (~4.3:1), e.g. ~1920×440px"
-        type: image
-      - name: screenshot_caption
-        label: Screenshot caption
-        type: string
+      - name: screenshots
+        label: "Extra screenshots — add one entry per screenshot, each ultra-wide (~4.3:1), e.g. ~1920×440px"
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Screenshot
+            type: image
+          - name: caption
+            label: Caption
+            type: string
+          - name: description
+            label: Short description
+            type: text
       - name: short_description
         label: Short description (used in list/preview)
         type: text
