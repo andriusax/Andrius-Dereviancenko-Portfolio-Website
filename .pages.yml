@@ -43,7 +43,7 @@ content:
         label: Order (controls position within its discipline's Work list)
         type: number
       - name: image
-        label: Work list cover (tall panel — use a full-page/portrait screenshot)
+        label: "Work list cover — tall/portrait shape, e.g. a full-page screenshot ~900×2400px"
         type: image
       - name: image_position
         label: Work list cover crop position
@@ -51,7 +51,7 @@ content:
         options:
           values: ["center", "top", "bottom", "left", "right", "top left", "top right", "bottom left", "bottom right"]
       - name: hero_image
-        label: Project page banner (wide panel, ~2:1 — use a single-viewport screenshot). Leave blank to reuse the work list cover above.
+        label: "Project page banner — wide shape (~2.1:1), e.g. a single-viewport screenshot ~1920×900px. Leave blank to reuse the cover above."
         type: image
       - name: hero_image_position
         label: Project page banner crop position
@@ -74,7 +74,7 @@ content:
         label: Live site URL
         type: string
       - name: screenshot
-        label: Extra screenshot
+        label: "Extra screenshot — ultra-wide strip (~4.3:1), e.g. ~1920×440px"
         type: image
       - name: screenshot_caption
         label: Screenshot caption
@@ -110,5 +110,5 @@ content:
         label: About paragraph
         type: text
       - name: about_photo
-        label: About photo
+        label: "About photo — portrait shape, e.g. ~1000×1250px"
         type: image
