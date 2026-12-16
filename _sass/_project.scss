@@ -8,10 +8,10 @@
   margin-top: 5rem;
 
   @include desktop {
-    width: calc(100% - 140px);
+    width: calc(100% - 256px);
     aspect-ratio: 958 / 448;
     border-radius: 0 0 26px 26px;
-    margin: 0 70px;
+    margin: 0 128px;
   }
 }
 
