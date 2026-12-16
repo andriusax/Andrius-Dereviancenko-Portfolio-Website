@@ -6,6 +6,7 @@
   overflow: hidden;
   border-radius: 26px;
   margin-top: 5rem;
+  background: var(--screenshot-grey);
 
   @include desktop {
     width: calc(100% - 324px);
