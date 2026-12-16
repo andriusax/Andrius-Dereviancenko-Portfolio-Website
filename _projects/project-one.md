@@ -6,7 +6,7 @@ image: /assets/images/uploads/www.andriusderevi.com_bio (1).png
 hero_image: /assets/images/uploads/www.andriusderevi.com_Hero_image.png
 category_description: Full-stack web development (Ruby on Rails CMS)
 role: Role
-role_description: Sole developer. Design, build and deployment.
+role_description: Solo developer. Design, build and deployment.
 external_url: https://www.andriusderevi.com/
 screenshots:
   - image: /assets/images/uploads/www.andriusderevi.com_Home_page.png
