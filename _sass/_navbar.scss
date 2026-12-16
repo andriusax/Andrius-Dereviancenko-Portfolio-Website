@@ -246,10 +246,14 @@
 }
 
 // Split into two elements on purpose: .stretch-letter only reserves
-// horizontal space (the push effect), the glyph only renders the
-// character visually.
+// horizontal space (the push effect), .stretch-letter__glyph only scales
+// the character visually. Combining both jobs in one element (width +
+// scaleX together) meant scaleX magnified whatever empty centering-padding
+// text-align:center left inside the wider resting box — so the resting
+// state had a visibly bigger gap than the snug hover state, where the box
+// is already close to the glyph's natural size. Scaling only the small
+// inner glyph means there's no padding inside it to get magnified.
 .stretch-letter {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -257,63 +261,39 @@
   transition: width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+// translateX listed before scaleX so it applies *after* scaling (CSS
+// composes transform functions right-to-left) — a flat, unscaled nudge
+// to recenter the glyph. Without it the scaled letter sits visibly
+// closer to its left neighbor than its right one. A single shared value
+// doesn't work here: each letter's own natural side-bearings differ, and
+// H/C (first letters, nothing on their left) only have a RIGHT neighbor
+// to stay clear of, so the same +6px that recenters O/U between two
+// neighbors pushes H/C straight into the letter after them instead.
+// Tuned per letter rather than shared.
 .stretch-letter__glyph {
   display: inline-block;
   transform: translateX(6px) scaleX(2.6);
   transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-// The main words' stretched letter used to be the real font glyph
-// scaled with CSS transform: scaleX(), compensated with
-// vector-effect="non-scaling-stroke" so its stroke wouldn't thicken
-// along with it. That combination turned out to render inconsistently
-// across real browser windows (fine in some, wildly oversized in
-// others) even within the same engine — a known rough edge where
-// non-uniform CSS transforms meet non-scaling-stroke.
-//
-// Instead, each letter is now two separately-drawn, never-transformed
-// SVGs — one already wide, one already narrow, each with its own
-// correctly-sized stroke baked in directly — crossfaded by opacity,
-// the same technique the Work page preview image already uses. No
-// scaling math happens at all, so there's nothing for a renderer to
-// get inconsistent about.
-.stretch-glyph {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  transition: opacity 0.4s cubic-bezier(0.65, 0, 0.35, 1);
-}
+.stretch-letter__glyph--home { transform: translateX(6px) scaleX(2.6); }
+.stretch-letter__glyph--work { transform: translateX(1px) scaleX(2.6); }
+.stretch-letter__glyph--about { transform: translateX(6px) scaleX(2.6); }
+.stretch-letter__glyph--contact { transform: translateX(0px) scaleX(2.6); }
 
-.stretch-glyph--wide {
-  width: 1.3em;
-  height: 0.66em;
-  opacity: 1;
-}
-
-.stretch-glyph--narrow {
-  width: 0.66em;
-  height: 0.66em;
-  opacity: 0;
-}
-
-.nav-overlay__link:hover .stretch-glyph--wide,
-.nav-overlay__link:focus-visible .stretch-glyph--wide {
-  opacity: 0;
-}
-
-.nav-overlay__link:hover .stretch-glyph--narrow,
-.nav-overlay__link:focus-visible .stretch-glyph--narrow {
-  opacity: 1;
-}
-
-// With every .stretch-glyph absolutely positioned, .stretch-letter has no
-// in-flow content to derive a baseline from, so its default (bottom-edge)
-// synthesized baseline sits it too high against the surrounding text.
-// vertical-align: middle centers it on the cap-height instead.
-.nav-overlay__link .stretch-letter {
-  height: 1em;
-  vertical-align: middle;
+// Only the main words carry the text-shadow "bold" (sublinks are plain
+// weight, so there's nothing to compensate there). Dividing the shadow
+// offset by the same factor the glyph is scaled by cancels the
+// horizontal-axis magnification back out, so the stretched letter's
+// fill thickness matches its un-stretched neighbors instead of reading
+// bolder than them. The base offset was bumped from 0.6px to 1.5px
+// specifically so this compensated value doesn't end up sub-pixel-tiny
+// (0.6/2.6 ≈ 0.23px) — browsers render offsets that small inconsistently,
+// often rounding them away to nothing, which left the stretched letter
+// looking thinner than its neighbors instead of matching them.
+.nav-overlay__link .stretch-letter__glyph {
+  text-shadow: calc(1.5px / 2.6) 0 0 currentColor, calc(-1.5px / 2.6) 0 0 currentColor;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), text-shadow 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .nav-overlay__link:hover .stretch-letter,
@@ -328,8 +308,7 @@
 // subheading size, filling that same 1.6em needed scaleX(3.4), which
 // squashed the small lowercase o/u into a flat, pancake-like oval —
 // visibly disproportionate rather than just "wide". A smaller reserved
-// width needs much less scale to fill cleanly.) Sublinks still use the
-// real letter + scaleX, unaffected by the main-word change above.
+// width needs much less scale to fill cleanly.
 .nav-overlay__sublink .nav-overlay__ghost-letter,
 .nav-overlay__sublink .stretch-letter {
   width: 1.15em;
@@ -337,6 +316,12 @@
 
 .nav-overlay__sublink .stretch-letter__glyph {
   transform: translateX(2px) scaleX(2.3);
+}
+
+.nav-overlay__link:hover .stretch-letter__glyph,
+.nav-overlay__link:focus-visible .stretch-letter__glyph {
+  transform: scaleX(1);
+  text-shadow: 1.5px 0 0 currentColor, -1.5px 0 0 currentColor;
 }
 
 .nav-overlay__sublink:hover .stretch-letter__glyph,
