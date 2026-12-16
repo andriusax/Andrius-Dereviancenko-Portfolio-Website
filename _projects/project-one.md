@@ -23,5 +23,13 @@ screenshots:
     caption: Store Page
   - image: /assets/images/uploads/www.andriusderevi.com_contact.png
     caption: Contact Page
+  - image: /assets/images/uploads/www.andriusderevi.com_admin_shows.png
+    caption: Admin Live Page
+  - image: /assets/images/uploads/www.andriusderevi.com_admin_merch_items.png
+    caption: Admin Store Page
+  - image: /assets/images/uploads/www.andriusderevi.com_admin_merch_items_new.png
+    caption: Admin Add Store Item Page
+  - image: /assets/images/uploads/www.andriusderevi.com_admin_videos.png
+    caption: Admin Video Page
 ---
 A full-stack Rails app built as my own musician website and content system. A custom admin panel lets me manage releases, gigs, press and bio without touching code, and the public site updates from the same database. Built with Ruby on Rails and PostgreSQL, deployed on Heroku.
