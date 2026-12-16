@@ -2,6 +2,8 @@
 title: Website for Jacob Maskell-Key
 discipline: Web Development
 order: 4
+image: /assets/images/uploads/jacobmkey.work_.png
+hero_image: /assets/images/uploads/jacobmkey.work_ (1).png
 category_description: Full-stack web development (Jekyll artist website + CMS)
 role: Role
 role_description: Solo developer. Design, build and deployment.
