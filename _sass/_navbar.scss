@@ -203,7 +203,6 @@
   width: 25px;
 }
 
-.nav-overlay__link:hover,
 .nav-overlay__link:focus-visible {
   opacity: 0.55;
 }
@@ -297,9 +296,7 @@
   transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), text-shadow 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.nav-overlay__link:hover .stretch-letter,
 .nav-overlay__link:focus-visible .stretch-letter,
-.nav-overlay__sublink:hover .stretch-letter,
 .nav-overlay__sublink:focus-visible .stretch-letter {
   width: 0.75em;
 }
@@ -319,13 +316,11 @@
   transform: translateX(2px) scaleX(2.3);
 }
 
-.nav-overlay__link:hover .stretch-letter__glyph,
 .nav-overlay__link:focus-visible .stretch-letter__glyph {
   transform: scaleX(1);
   text-shadow: 1.5px 0 0 currentColor, -1.5px 0 0 currentColor;
 }
 
-.nav-overlay__sublink:hover .stretch-letter__glyph,
 .nav-overlay__sublink:focus-visible .stretch-letter__glyph {
   transform: scaleX(1);
 }
@@ -368,7 +363,6 @@
 // once it's over the revealed sublinks. Touch devices have no hover state,
 // so .is-open (toggled by navbar.js on tapping .nav-overlay__disclosure)
 // covers tapping instead.
-.nav-overlay__item--work:hover .nav-overlay__chevron,
 .nav-overlay__item--work:focus-within .nav-overlay__chevron,
 .nav-overlay__item--work.is-open .nav-overlay__chevron {
   transform: rotate(180deg);
@@ -387,7 +381,6 @@
   transition: grid-template-columns 0.4s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0.4s;
 }
 
-.nav-overlay__item--work:hover .nav-overlay__sub-wrap,
 .nav-overlay__item--work:focus-within .nav-overlay__sub-wrap,
 .nav-overlay__item--work.is-open .nav-overlay__sub-wrap {
   grid-template-columns: 1fr;
@@ -416,7 +409,6 @@
   transition: opacity 0.2s ease;
 }
 
-.nav-overlay__sublink:hover,
 .nav-overlay__sublink:focus-visible {
   opacity: 1;
 }
@@ -451,5 +443,72 @@
 @include mobile {
   .nav-overlay__link {
     font-size: clamp(2.5rem, 15vw, 5.5rem);
+  }
+
+  // The sideways slide-out has nowhere to go on a narrow phone (it was
+  // running off the right edge of the screen) — drop the submenu below
+  // WORK instead, as its own full-width row, by letting the item wrap and
+  // reserving the sub-wrap its own line (flex-basis: 100%), then revealing
+  // it by growing a grid ROW (height) instead of a column (width).
+  .nav-overlay__item--work {
+    flex-wrap: wrap;
+  }
+
+  .nav-overlay__sub-wrap {
+    flex-basis: 100%;
+    align-self: stretch;
+    grid-template-columns: 1fr;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0.4s;
+  }
+
+  .nav-overlay__item--work:focus-within .nav-overlay__sub-wrap,
+  .nav-overlay__item--work.is-open .nav-overlay__sub-wrap {
+    grid-template-rows: 1fr;
+  }
+
+  .nav-overlay__sublist {
+    padding: 0.5rem 0 0 2rem;
+  }
+}
+
+// Hover-driven appearance changes, scoped to devices with a real pointer
+// and hover capability. Without this, iOS Safari's rule that a link whose
+// :hover style changes something needs a *second* tap to actually follow
+// it would apply here too — on a touch device, tapping any of these nav
+// links would (at best) just preview the hover style and silently do
+// nothing on the first tap. :focus-visible/:focus-within and .is-open
+// above are unaffected by this and keep working the same everywhere.
+@media (hover: hover) and (pointer: fine) {
+  .nav-overlay__link:hover {
+    opacity: 0.55;
+  }
+
+  .nav-overlay__link:hover .stretch-letter,
+  .nav-overlay__sublink:hover .stretch-letter {
+    width: 0.75em;
+  }
+
+  .nav-overlay__link:hover .stretch-letter__glyph {
+    transform: scaleX(1);
+    text-shadow: 1.5px 0 0 currentColor, -1.5px 0 0 currentColor;
+  }
+
+  .nav-overlay__sublink:hover .stretch-letter__glyph {
+    transform: scaleX(1);
+  }
+
+  .nav-overlay__item--work:hover .nav-overlay__chevron {
+    transform: rotate(180deg);
+  }
+
+  .nav-overlay__item--work:hover .nav-overlay__sub-wrap {
+    grid-template-columns: 1fr;
+    visibility: visible;
+    transition: grid-template-columns 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .nav-overlay__sublink:hover {
+    opacity: 1;
   }
 }
