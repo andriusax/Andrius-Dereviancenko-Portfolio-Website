@@ -63,6 +63,12 @@ content:
       - name: external_url
         label: Live site URL
         type: string
+      - name: short_description
+        label: Short description (used in list/preview)
+        type: text
+      - name: body
+        label: Full description
+        type: rich-text
       - name: screenshots
         label: "Extra screenshots — add one entry per screenshot. Any shape/size works, each displays in full at its own natural proportions."
         type: object
@@ -77,12 +83,6 @@ content:
           - name: description
             label: Short description
             type: text
-      - name: short_description
-        label: Short description (used in list/preview)
-        type: text
-      - name: body
-        label: Full description
-        type: rich-text
 
   - name: site
     label: Site Settings
