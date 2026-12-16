@@ -9,8 +9,19 @@ role: Role
 role_description: Sole developer. Design, build and deployment.
 external_url: https://www.andriusderevi.com/
 screenshots:
-  - image: /assets/images/uploads/www.andriusderevi.com_.png
-  - image: /assets/images/uploads/www.andriusderevi.com_live.png
-  - image: /assets/images/uploads/www.andriusderevi.com_videos.png
+  - image: /assets/images/uploads/www.andriusderevi.com_Home_page.png
+    caption: Home Page
+  - image: /assets/images/uploads/www.andriusderevi.com_live_page.png
+    caption: Live Page
+  - image: /assets/images/uploads/www.andriusderevi.com_videos (1).png
+    caption: Videos Page
+  - image: /assets/images/uploads/www.andriusderevi.com_discography.png
+    caption: Discography Page
+  - image: /assets/images/uploads/www.andriusderevi.com_lessons.png
+    caption: Lessons Page
+  - image: /assets/images/uploads/www.andriusderevi.com_store.png
+    caption: Store Page
+  - image: /assets/images/uploads/www.andriusderevi.com_contact.png
+    caption: Contact Page
 ---
 A full-stack Rails app built as my own musician website and content system. A custom admin panel lets me manage releases, gigs, press and bio without touching code, and the public site updates from the same database. Built with Ruby on Rails and PostgreSQL, deployed on Heroku.
