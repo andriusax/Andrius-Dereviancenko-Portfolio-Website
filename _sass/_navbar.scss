@@ -229,6 +229,7 @@
 .nav-overlay__word-wrap {
   position: relative;
   display: inline-block;
+  white-space: nowrap;
 }
 
 .nav-overlay__ghost {
@@ -329,14 +330,28 @@
   transform: scaleX(1);
 }
 
-// WORK gets a submenu. No extra wrapper needed — the sub-wrap is just a
-// third flex child alongside the index number and the word itself, so it
-// inherits the plain .nav-overlay__item row layout the other items use.
+// WORK gets a submenu. No extra wrapper needed — the chevron button and
+// sub-wrap are just flex children alongside the index number and the word
+// itself, so they inherit the plain .nav-overlay__item row layout the
+// other items use.
 .nav-overlay__parent {
+  flex-shrink: 0;
+}
+
+// A separate <button>, not nested in the WORK <a> — tapping it must be able
+// to toggle the submenu without triggering the link's own navigation, which
+// an element nested inside the <a> could never do.
+.nav-overlay__disclosure {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0.75rem;
+  margin: -0.75rem;
+  cursor: pointer;
+  color: inherit;
 }
 
 .nav-overlay__chevron {
@@ -346,13 +361,16 @@
   transition: transform 0.3s ease;
 }
 
-// Opens on hover/focus, not click — :focus-within covers keyboard users
-// tabbing onto WORK or into the sublinks themselves, and because it's
+// Opens on hover/focus for mouse and keyboard users (:focus-within covers
+// tabbing onto WORK or into the sublinks themselves), and because it's
 // keyed off the whole .nav-overlay__item--work (not just the link), the
 // submenu stays open while the pointer is anywhere within it, including
-// once it's over the revealed sublinks.
+// once it's over the revealed sublinks. Touch devices have no hover state,
+// so .is-open (toggled by navbar.js on tapping .nav-overlay__disclosure)
+// covers tapping instead.
 .nav-overlay__item--work:hover .nav-overlay__chevron,
-.nav-overlay__item--work:focus-within .nav-overlay__chevron {
+.nav-overlay__item--work:focus-within .nav-overlay__chevron,
+.nav-overlay__item--work.is-open .nav-overlay__chevron {
   transform: rotate(180deg);
 }
 
@@ -370,7 +388,8 @@
 }
 
 .nav-overlay__item--work:hover .nav-overlay__sub-wrap,
-.nav-overlay__item--work:focus-within .nav-overlay__sub-wrap {
+.nav-overlay__item--work:focus-within .nav-overlay__sub-wrap,
+.nav-overlay__item--work.is-open .nav-overlay__sub-wrap {
   grid-template-columns: 1fr;
   visibility: visible;
   transition: grid-template-columns 0.4s cubic-bezier(0.65, 0, 0.35, 1);
