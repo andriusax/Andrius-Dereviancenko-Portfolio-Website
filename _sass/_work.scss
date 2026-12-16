@@ -2,6 +2,7 @@
 
 .work {
   display: flex;
+  min-height: 100vh;
 }
 
 // Left-hand image panel that crossfades to the hovered project — desktop only,
@@ -16,8 +17,8 @@
   @include desktop {
     display: block;
     position: relative;
-    flex: 0 0 46%;
-    align-self: flex-start;
+    flex: 0 0 55%;
+    align-self: flex-end;
     aspect-ratio: 1800 / 1438;
     overflow: hidden;
   }
