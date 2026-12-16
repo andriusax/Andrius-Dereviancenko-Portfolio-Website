@@ -67,13 +67,29 @@ layout: default
           {% if shot.description and shot.description != "" %}
             <p class="project-screenshot-description reveal">{{ shot.description }}</p>
           {% endif %}
-          <div class="project-screenshot reveal">
-            {% if shot.image and shot.image != "" %}
-              <img src="{{ shot.image | relative_url }}" alt="{{ shot.caption | default: 'Additional screenshot' }}">
+          {% if shot.video_url and shot.video_url != "" %}
+            {% assign video_url = shot.video_url %}
+            {% if video_url contains "youtu.be/" %}
+              {% assign video_id = video_url | split: "youtu.be/" | last | split: "?" | first %}
+            {% elsif video_url contains "v=" %}
+              {% assign video_id = video_url | split: "v=" | last | split: "&" | first %}
+            {% elsif video_url contains "/embed/" %}
+              {% assign video_id = video_url | split: "/embed/" | last | split: "?" | first %}
             {% else %}
-              {% include placeholder.html label="screenshot" color="var(--orange)" %}
+              {% assign video_id = video_url %}
             {% endif %}
-          </div>
+            <div class="project-screenshot-video reveal">
+              <iframe src="https://www.youtube-nocookie.com/embed/{{ video_id }}" title="{{ shot.caption | default: 'Project video' }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+          {% else %}
+            <div class="project-screenshot reveal">
+              {% if shot.image and shot.image != "" %}
+                <img src="{{ shot.image | relative_url }}" alt="{{ shot.caption | default: 'Additional screenshot' }}">
+              {% else %}
+                {% include placeholder.html label="screenshot" color="var(--orange)" %}
+              {% endif %}
+            </div>
+          {% endif %}
         </div>
       {% endfor %}
     {% endif %}

@@ -75,8 +75,11 @@ content:
         list: true
         fields:
           - name: image
-            label: Screenshot
+            label: "Screenshot — leave blank if using the YouTube URL below instead"
             type: image
+          - name: video_url
+            label: "YouTube video URL (optional) — use an Unlisted video, not Private, or it won't play for visitors. Leave the screenshot above blank when using this."
+            type: string
           - name: caption
             label: Caption
             type: string
