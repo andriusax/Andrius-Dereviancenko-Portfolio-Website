@@ -67,6 +67,9 @@ layout: default
           {% if shot.caption and shot.caption != "" %}
             <span class="project-screenshot-caption reveal">{{ shot.caption }}</span>
           {% endif %}
+          {% if shot.description and shot.description != "" %}
+            <p class="project-screenshot-description reveal">{{ shot.description }}</p>
+          {% endif %}
           <div class="project-screenshot reveal">
             {% if shot.image and shot.image != "" %}
               <img src="{{ shot.image | relative_url }}" alt="{{ shot.caption | default: 'Additional screenshot' }}">
@@ -74,9 +77,6 @@ layout: default
               {% include placeholder.html label="screenshot" color="var(--orange)" %}
             {% endif %}
           </div>
-          {% if shot.description and shot.description != "" %}
-            <p class="project-screenshot-description reveal">{{ shot.description }}</p>
-          {% endif %}
         </div>
       {% endfor %}
     {% endif %}
