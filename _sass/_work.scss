@@ -109,6 +109,8 @@
 
 // /work/ — lets the visitor pick a discipline before landing on a filtered list.
 .work-chooser {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   display: flex;
   flex-direction: column;

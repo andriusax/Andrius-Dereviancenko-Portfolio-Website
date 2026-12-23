@@ -115,9 +115,114 @@
   clip-path: inset(0 0 0% 0);
 }
 
+// 7. Ambient line — 4 abstract paths reused on Home/Contact/Work-chooser and
+// the nav overlay, to fill the flat-color dead space behind content with a
+// loose field of lines rather than one single sweep. Pure CSS/SVG, no JS:
+// pathLength="1000" on each <path> (see ambient-line.html) normalizes
+// stroke-dasharray/-dashoffset to a fixed 0-1000 range regardless of the
+// path's real geometry, so the draw/erase math below doesn't care how long
+// the curve actually is. Host element needs its own stacking context so this
+// can sit at z-index -1 without escaping into the page's own stacking order:
+// .hero/.contact/.work-chooser get `position: relative; isolation: isolate;`
+// for that (see _home.scss etc.); .nav-overlay already qualifies on its own
+// (position: fixed + z-index: 50 creates one without extra rules).
+.ambient-line {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-line__path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke; // keep a crisp, uniform width even though preserveAspectRatio="none" scales x/y independently
+  opacity: 0.3;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: ambient-line-draw 60s ease-in-out infinite;
+}
+
+// Negative delays start each line already partway through the shared 60s
+// cycle instead of all 4 drawing in lockstep — quarter-phase offsets so at
+// any moment some are drawing, some held, some erasing.
+.ambient-line__path--1 { animation-delay: 0s; }
+.ambient-line__path--2 { animation-delay: -15s; }
+.ambient-line__path--3 { animation-delay: -30s; }
+.ambient-line__path--4 { animation-delay: -45s; }
+
+@keyframes ambient-line-draw {
+  0%, 6% { stroke-dashoffset: 1000; }   // held hidden
+  45%, 60% { stroke-dashoffset: 0; }    // held fully drawn
+  96%, 100% { stroke-dashoffset: -1000; } // held erased; -1000 is one full dash-pattern period from 1000, so this loops into 0% with no jump
+}
+
+// 8. Reactive cursor trail — opt-in per page via a ".reactive-shapes-host"
+// element (see reactive-shapes.js); fine-pointer devices only, same gate as
+// cursor-dot/magnetic. All elements are created by the JS (same approach as
+// cursor.js), not rendered by Liquid, so there's no include file for this one.
+// Sits above normal content but below the single cursor-dot (z-index 200) so
+// that dot stays the one unambiguous marker of the actual pointer position;
+// above the nav (z-index 50/60) the same way cursor-dot already is.
+.reactive-shapes {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  pointer-events: none;
+  opacity: 0; // stays hidden until JS adds .is-visible on the first real pointermove, so it never darts in from a default center-screen position
+  transition: opacity 0.3s ease;
+  display: none;
+}
+
+.reactive-shapes.is-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reactive-shapes {
+    display: block;
+  }
+}
+
+.reactive-shapes__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  will-change: transform;
+}
+
+.reactive-shapes__ripple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0.9;
+  animation: reactive-ripple 0.6s ease-out forwards;
+}
+
+@keyframes reactive-ripple {
+  to {
+    transform: translate(-50%, -50%) scale(7);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .grain { display: none; }
   .cursor-dot { display: none !important; }
   .reveal, .clip-reveal { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .marquee__track { animation: none; }
+  .ambient-line { display: none; }
+  .reactive-shapes { display: none !important; }
 }
