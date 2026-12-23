@@ -285,18 +285,52 @@
 .stretch-letter__glyph--about { transform: translateX(6px) scaleX(2.6); }
 .stretch-letter__glyph--contact { transform: translateX(0px) scaleX(2.6); }
 
-// Only the main words carry the text-shadow "bold" (sublinks are plain
-// weight, so there's nothing to compensate there). Dividing the shadow
-// offset by the same factor the glyph is scaled by cancels the
-// horizontal-axis magnification back out, so the stretched letter's
-// fill thickness matches its un-stretched neighbors instead of reading
-// bolder than them. The base offset was bumped from 0.6px to 1.5px
-// specifically so this compensated value doesn't end up sub-pixel-tiny
-// (0.6/2.6 ≈ 0.23px) — browsers render offsets that small inconsistently,
-// often rounding them away to nothing, which left the stretched letter
-// looking thinner than its neighbors instead of matching them.
+// Fakes a bold weight by duplicating the glyph in 8 directions (N/S/E/W +
+// diagonals), not just left/right. A left/right-only pair thickens edges
+// that run roughly vertically (great for a stem like H's) but does almost
+// nothing for an edge that runs roughly horizontally — the top and bottom
+// of a round letter's curve. That was invisible on plain text, but once
+// that same curve is stretched scaleX(2.6) into a flat oval, the untouched
+// top/bottom reads as a thin wire outline next to the heavier straight
+// strokes around it. Diagonal offsets are divided by sqrt(2) (1.5/1.41421
+// = 1.06066) so their *distance* from center matches N/S/E/W's distance
+// instead of overshooting it — without that the result reads as a soft
+// 4-pointed star rather than a round thickening.
+//
+// Every horizontal (X) component is additionally divided by the glyph's
+// own scaleX factor; vertical (Y) components are left alone. scaleX only
+// magnifies horizontal distances, so only the X half of each offset needs
+// pre-shrinking to land at its intended size once the transform stretches
+// it back out — the same reasoning the original left/right-only version
+// used, just applied per-axis instead of to the whole offset.
+//
+// $vertical and $horizontal are independent targets, not one shared
+// "cardinal" value, because they answer two different questions that can
+// pull in opposite directions: $vertical sets how thick the top/bottom of
+// a curve actually looks (direct, undivided — tune this for "too thick" /
+// "too thin"), while $horizontal only needs to stay comfortably above
+// sub-pixel territory *after* dividing by $scale, or the browser quietly
+// rounds it away to nothing and that whole axis stops contributing (hit
+// this for real at $scale: 3 with a value that was fine at $scale: 2.6 —
+// ~0.12px pre-divide rendered as if it wasn't there at all, ~0.35px+ was
+// fine). A bigger scale eats into that margin even if the final on-screen
+// target doesn't change, so raise $horizontal to compensate rather than
+// assuming the same number still works once $scale goes up.
+@function stretch-letter-shadow($vertical, $horizontal, $scale) {
+  $v-diag: $vertical * 0.70711;
+  $h-diag: $horizontal * 0.70711;
+  @return calc(#{$horizontal} / #{$scale}) 0 0 currentColor,
+    calc(-#{$horizontal} / #{$scale}) 0 0 currentColor,
+    0 #{$vertical} 0 currentColor,
+    0 -#{$vertical} 0 currentColor,
+    calc(#{$h-diag} / #{$scale}) #{$v-diag} 0 currentColor,
+    calc(-#{$h-diag} / #{$scale}) #{$v-diag} 0 currentColor,
+    calc(#{$h-diag} / #{$scale}) -#{$v-diag} 0 currentColor,
+    calc(-#{$h-diag} / #{$scale}) -#{$v-diag} 0 currentColor;
+}
+
 .nav-overlay__link .stretch-letter__glyph {
-  text-shadow: calc(1.5px / 2.6) 0 0 currentColor, calc(-1.5px / 2.6) 0 0 currentColor;
+  text-shadow: stretch-letter-shadow(1.5px, 1.5px, 2.6);
   transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), text-shadow 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
@@ -316,17 +350,51 @@
   width: 1.15em;
 }
 
+// Same 8-direction idea as the main words' rule above, scaled down. These
+// lowercase o/u get no baseline shadow at all otherwise — sublinks are
+// plain weight to begin with (see the width comment above) — so the goal
+// here is specifically to *match* the plain letters around it (e.g.
+// Audio's un-stretched trailing "o"), not to look bold. Both values were
+// tuned by temporarily blowing the font-size up ~8x live in the browser
+// (proportions stay the same, but it gives enough actual pixels to judge
+// "does this match the plain d/i/o next to it" with confidence) rather
+// than guessing from the small on-screen size — 0.4px/1.5px (an earlier
+// attempt) read visibly bolder than its neighbors at that size.
 .nav-overlay__sublink .stretch-letter__glyph {
-  transform: translateX(2px) scaleX(2.3);
+  transform: translateX(2px) scaleX(3);
+  text-shadow: stretch-letter-shadow(0.2px, 0.65px, 3);
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), text-shadow 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+// Still 8 shadow layers here, even though only the first 2 are non-zero —
+// text-shadow only transitions smoothly when both states list the same
+// number of shadows; dropping back to a plain 2-value shadow would make
+// the other 6 snap away instantly instead of easing out with the rest of
+// the contract animation.
 .nav-overlay__link:focus-visible .stretch-letter__glyph {
   transform: scaleX(1);
-  text-shadow: 1.5px 0 0 currentColor, -1.5px 0 0 currentColor;
+  text-shadow:
+    1.5px 0 0 currentColor,
+    -1.5px 0 0 currentColor,
+    0 0 0 currentColor,
+    0 0 0 currentColor,
+    0 0 0 currentColor,
+    0 0 0 currentColor,
+    0 0 0 currentColor,
+    0 0 0 currentColor;
 }
 
 .nav-overlay__sublink:focus-visible .stretch-letter__glyph {
   transform: scaleX(1);
+  text-shadow:
+    0 0 0 currentColor,
+    0 0 0 currentColor,
+    0 0 0 currentColor,
+    0 0 0 currentColor,
+    0 0 0 currentColor,
+    0 0 0 currentColor,
+    0 0 0 currentColor,
+    0 0 0 currentColor;
 }
 
 // WORK gets a submenu. No extra wrapper needed — the chevron button and
@@ -493,13 +561,31 @@
     width: 0.75em;
   }
 
+  // Same 8-layers-mostly-zero reasoning as the :focus-visible rules above.
   .nav-overlay__link:hover .stretch-letter__glyph {
     transform: scaleX(1);
-    text-shadow: 1.5px 0 0 currentColor, -1.5px 0 0 currentColor;
+    text-shadow:
+      1.5px 0 0 currentColor,
+      -1.5px 0 0 currentColor,
+      0 0 0 currentColor,
+      0 0 0 currentColor,
+      0 0 0 currentColor,
+      0 0 0 currentColor,
+      0 0 0 currentColor,
+      0 0 0 currentColor;
   }
 
   .nav-overlay__sublink:hover .stretch-letter__glyph {
     transform: scaleX(1);
+    text-shadow:
+      0 0 0 currentColor,
+      0 0 0 currentColor,
+      0 0 0 currentColor,
+      0 0 0 currentColor,
+      0 0 0 currentColor,
+      0 0 0 currentColor,
+      0 0 0 currentColor,
+      0 0 0 currentColor;
   }
 
   .nav-overlay__item--work:hover .nav-overlay__chevron {
