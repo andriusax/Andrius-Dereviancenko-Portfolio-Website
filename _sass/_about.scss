@@ -1,6 +1,8 @@
 @use "variables" as *;
 
 .about {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
 
@@ -10,11 +12,20 @@
   }
 }
 
+// Ambient line only runs on desktop here — on mobile the portrait already
+// fills the top of the page (same reasoning that originally kept this page
+// out of the effect entirely); checkVisibility() in ambient-line.js already
+// treats display:none as idle, so hiding it this way needs no JS changes.
+.about .ambient-line {
+  @include mobile {
+    display: none;
+  }
+}
+
 .about__portrait {
   width: 100%;
   aspect-ratio: 386 / 370;
   overflow: hidden;
-  border-radius: 26px;
   margin-top: 5rem;
 
   @include desktop {

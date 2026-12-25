@@ -4,8 +4,9 @@
 // snap/hold/vanish rhythm instead of smooth continuous motion.
 //
 // Each ".ambient-line" container (one each on Home/Contact/Work-chooser's
-// own content, plus one inside the nav overlay) runs its own independent
-// field with its own randomized prevailing angle. A field is a scattered
+// own content, plus one inside the nav overlay, plus one on About that's
+// desktop-only via CSS — see _about.scss) runs its own independent field
+// with its own randomized prevailing angle. A field is a scattered
 // population of "clusters" — 3-6 parallel straight lines on desktop (2-4 on
 // mobile) sharing one leading edge and one orientation, each a different
 // length, a couple fraying into thinner offshoots near the tail like ink
@@ -86,9 +87,17 @@
 
   // Keeping new clusters from spawning on top of existing ones — directly
   // defends against the original complaint that started this whole effect
-  // ("they look like one line") — and from spawning on top of a section's
-  // actual text, which made it hard to read. Both checks share one retry
-  // budget per anchor pick.
+  // ("they look like one line") — and keeping a new cluster's own anchor
+  // off a section's actual text. Both are cheap, anchor-only point checks,
+  // so a failed anchor just gets re-rolled (see spawnCluster) without ever
+  // building that attempt's full geometry. A line's own *reach* into the
+  // text from an anchor that was never on top of it is handled separately,
+  // by truncating (see truncateStroke below) rather than retrying — a
+  // 140-560 unit line, trailing in whatever single direction the field's
+  // one random angle happens to point, can reach well over half the page
+  // from an anchor nowhere near the text, so rejecting the whole cluster
+  // for that would silently forbid most of one side of the page instead of
+  // just the text itself.
   const ANCHOR_RETRIES = 8;
   const MIN_SEPARATION_PX = 110;
   const CONTENT_PADDING_PX = 56; // screen-space buffer kept clear around real text/links
@@ -160,12 +169,14 @@
     };
   };
 
-  // Liang-Barsky line-clipping, used as a yes/no hit-test rather than for
-  // its usual clipped-output purpose: does the segment (x1,y1)-(x2,y2)
-  // intersect the axis-aligned rect at all (entering and exiting through
-  // its interior counts, not just an endpoint landing inside it)?
-  const segmentHitsRect = (x1, y1, x2, y2, rect) => {
-    if (!rect) return false;
+  const pointInRect = (x, y, rect) =>
+    !!rect && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+
+  // Liang-Barsky line-clipping: how much of the segment (x1,y1)-(x2,y2),
+  // parameterized as a 0-1 range running from its first point to its
+  // second, falls inside the axis-aligned rect. Returns that { tMin, tMax }
+  // sub-range, or null if the segment never enters the rect at all.
+  const clipParams = (x1, y1, x2, y2, rect) => {
     const dx = x2 - x1, dy = y2 - y1;
     let tMin = 0, tMax = 1;
     const clip = (p, q) => {
@@ -175,29 +186,34 @@
       else { if (t < tMin) return false; if (t < tMax) tMax = t; }
       return true;
     };
-    return (
+    const hits =
       clip(-dx, x1 - rect.left) &&
       clip(dx, rect.right - x1) &&
       clip(-dy, y1 - rect.top) &&
       clip(dy, rect.bottom - y1) &&
-      tMin <= tMax
-    );
+      tMin <= tMax;
+    return hits ? { tMin, tMax } : null;
   };
 
-  // Checking just a cluster's anchor point against the content rect isn't
-  // enough — a 140-560 unit line can still reach into the text from an
-  // anchor placed safely outside it. Every stroke is always a plain
-  // "M x1 y1 L x2 y2" (see buildCluster below), so this parses and
-  // screen-transforms both endpoints of each one and hit-tests the segment
-  // itself, not just where it starts.
-  const strokesHitRect = (strokes, ctm, rect) => {
-    if (!rect) return false;
-    return strokes.some(({ d }) => {
-      const [x1, y1, x2, y2] = d.match(/-?[\d.]+/g).map(Number);
-      const p1 = new DOMPoint(x1, y1).matrixTransform(ctm);
-      const p2 = new DOMPoint(x2, y2).matrixTransform(ctm);
-      return segmentHitsRect(p1.x, p1.y, p2.x, p2.y, rect);
-    });
+  // Shortens one stroke so it stops right before it would reach the content
+  // rect, instead of the whole cluster being thrown out for it. A stroke is
+  // always a plain viewBox-space "M x1 y1 L x2 y2" (see buildCluster below);
+  // its clip t-range is found in screen space (where the rect lives) via
+  // the same Liang-Barsky clip as above, then applied straight back onto
+  // the original viewBox-space endpoints — t is preserved across the screen
+  // transform since any affine map keeps ratios along a line, so no inverse
+  // transform is needed. A stroke that starts inside the rect (t=0 already
+  // in-bounds) is dropped outright rather than left as a stub.
+  const truncateStroke = (stroke, ctm, rect) => {
+    if (!rect || !ctm) return stroke;
+    const [x1, y1, x2, y2] = stroke.d.match(/-?[\d.]+/g).map(Number);
+    const p1 = new DOMPoint(x1, y1).matrixTransform(ctm);
+    const p2 = new DOMPoint(x2, y2).matrixTransform(ctm);
+    const clip = clipParams(p1.x, p1.y, p2.x, p2.y, rect);
+    if (!clip) return stroke; // never comes near the rect — unchanged
+    if (clip.tMin <= 0) return null; // starts inside (or right on) the rect
+    const t = clip.tMin;
+    return { ...stroke, d: `M ${x1} ${y1} L ${x1 + (x2 - x1) * t} ${y1 + (y2 - y1) * t}` };
   };
 
   // Builds one cluster's stroke geometry: an array of { d, width,
@@ -270,31 +286,37 @@
     const scaleY = rect.height / 1000 || 1;
 
     let anchor = anchorOverride;
-    let strokes;
 
     if (anchor) {
       // A click landed on the real text/links themselves — skip rather than
-      // bury them further; everywhere else, honor the click as-is.
-      strokes = buildCluster(field, anchor, scaleX, scaleY);
-      if (ctm && strokesHitRect(strokes, ctm, contentRect)) return;
+      // bury them further; everywhere else, honor the click as-is (its
+      // reach gets truncated below same as any other cluster's).
+      if (ctm) {
+        const screen = new DOMPoint(anchor.x, anchor.y).matrixTransform(ctm);
+        if (pointInRect(screen.x, screen.y, contentRect)) return;
+      }
     } else {
       anchor = randomAnchor();
-      strokes = buildCluster(field, anchor, scaleX, scaleY);
       if (ctm) {
         let screen = new DOMPoint(anchor.x, anchor.y).matrixTransform(ctm);
         let attempt = 0;
-        while (attempt < ANCHOR_RETRIES && (strokesHitRect(strokes, ctm, contentRect) || anchorTooClose(field, screen, ctm))) {
+        while (attempt < ANCHOR_RETRIES && (pointInRect(screen.x, screen.y, contentRect) || anchorTooClose(field, screen, ctm))) {
           anchor = randomAnchor();
-          strokes = buildCluster(field, anchor, scaleX, scaleY);
           screen = new DOMPoint(anchor.x, anchor.y).matrixTransform(ctm);
           attempt++;
         }
-        // Still hits the text after every retry (a small/crowded section
-        // can run out of clear room) — skip this cycle rather than force
-        // it; the next maintenance tick tries again from scratch.
-        if (strokesHitRect(strokes, ctm, contentRect)) return;
+        // Still on the text or another cluster after every retry (a small/
+        // crowded section can run out of clear room) — skip this cycle
+        // rather than force it; the next maintenance tick tries again from
+        // scratch.
+        if (pointInRect(screen.x, screen.y, contentRect) || anchorTooClose(field, screen, ctm)) return;
       }
     }
+
+    const strokes = buildCluster(field, anchor, scaleX, scaleY)
+      .map((stroke) => truncateStroke(stroke, ctm, contentRect))
+      .filter(Boolean);
+    if (strokes.length === 0) return; // every stroke got truncated away to nothing
 
     const opacityBase = rand(OPACITY_MIN, OPACITY_MAX);
     const elements = strokes.map(({ d, width, opacityFactor }) => {
