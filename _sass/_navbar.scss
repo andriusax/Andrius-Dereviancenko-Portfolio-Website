@@ -11,9 +11,33 @@
   pointer-events: none;
 }
 
+// font-size is its own literal value, not --fs-heading, same reasoning
+// as the nav words below having their own 5.5rem: this is a one-off
+// emphasis size for the permanent corner mark, not the shared heading
+// token used for section headings elsewhere on the page. inline-flex +
+// a small gap (replacing a literal &nbsp; in the markup) gives a precise,
+// tunable resting distance between A and D, independent of font metrics.
+// Kept deliberately tight (0.03em, not a full word-space) so A and D read
+// as one close-set mark at rest ("AD"), not two separated letters
+// ("A D") — the stretch below still has plenty of room to grow into an
+// overlap from here. isolation: isolate scopes the glyphs' mix-blend-mode
+// below to blending against each other only, not the page background
+// behind the whole header. font-family is Limelight, not the site-wide
+// Gruppo (--font-primary) — Gruppo has no real bold face at all, so
+// faking weight on it (see the removed stretch-letter-shadow() history
+// below) always looked like a hack up close. Limelight is a genuinely
+// heavy, single-weight display face in the same crisp/geometric/art-deco
+// family as Gruppo, so it reads as bold without any synthetic help —
+// scoped to just this one mark, not site-wide, same as the nav words'
+// own one-off font-size.
 .site-header__logo {
   pointer-events: auto;
-  font-size: var(--fs-heading);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.03em;
+  isolation: isolate;
+  font-family: Limelight, sans-serif;
+  font-size: 3rem;
   line-height: var(--lh-heading);
   color: var(--color-accent);
   transition: color 0.6s ease;
@@ -366,6 +390,42 @@
   transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), text-shadow 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+// Per-letter overrides, same reasoning as the main words' --home/--work/
+// --about/--contact modifiers below: a shared scaleX doesn't produce a
+// shared rendered WIDTH, because e/o/u aren't the same shape at the same
+// native size. Measured all five at a shared scaleX(3) first (o came out
+// ~10% wider than e), then solved each letter's own scaleX so native-width
+// × scaleX lands on the same ~34.7px target. $vertical/$horizontal stay
+// the shared 0.2px/0.65px from the rule above — only $scale changes per
+// letter — because transform re-multiplies text-shadow along with
+// everything else: calc(0.65px / S) × S cancels back to a flat 0.65px on
+// screen regardless of S, so one shared shadow target still produces
+// matching boldness across letters whose scaleX now differs.
+.nav-overlay__sublink .stretch-letter__glyph--dev-e1 {
+  transform: translateX(2px) scaleX(3.14);
+  text-shadow: stretch-letter-shadow(0.2px, 0.65px, 3.14);
+}
+
+.nav-overlay__sublink .stretch-letter__glyph--dev-o {
+  transform: translateX(2px) scaleX(2.87);
+  text-shadow: stretch-letter-shadow(0.2px, 0.65px, 2.87);
+}
+
+.nav-overlay__sublink .stretch-letter__glyph--dev-e2 {
+  transform: translateX(2px) scaleX(3.14);
+  text-shadow: stretch-letter-shadow(0.2px, 0.65px, 3.14);
+}
+
+.nav-overlay__sublink .stretch-letter__glyph--audio-u {
+  transform: translateX(2px) scaleX(3.01);
+  text-shadow: stretch-letter-shadow(0.2px, 0.65px, 3.01);
+}
+
+.nav-overlay__sublink .stretch-letter__glyph--audio-o {
+  transform: translateX(2px) scaleX(2.87);
+  text-shadow: stretch-letter-shadow(0.2px, 0.65px, 2.87);
+}
+
 // Still 8 shadow layers here, even though only the first 2 are non-zero —
 // text-shadow only transitions smoothly when both states list the same
 // number of shadows; dropping back to a plain 2-value shadow would make
@@ -395,6 +455,99 @@
     0 0 0 currentColor,
     0 0 0 currentColor,
     0 0 0 currentColor;
+}
+
+// "A. D." logo: both letters pulse on their own, forever, plus react to
+// hover/focus together. Reuses the generic .stretch-letter/
+// .stretch-letter__glyph split and the stretch-letter-shadow() function
+// above, but doesn't need the nav words' ghost/visible trick — that
+// exists purely to stop a hover-triggered box resize from flipping hover
+// on/off at the boundary, and here .stretch-letter's own width never
+// changes (only the glyph's scaleX does, inside a fixed box), so there's
+// no box resize for that glitch to ever latch onto in the first place.
+// The fixed box is a deliberate middle ground between the flat and
+// stretched glyph widths rather than snug against either, so centering
+// is never perfect in both states — acceptable here since the whole
+// point is for this to be subtle, not a trade worth the nav words' extra
+// moving part. Sized snugly to each glyph's own native (flat) width
+// (0.8em, vs. the nav words' roomier 1.05em) rather than split evenly
+// between flat and stretched — a looser box left too much of its own
+// centering padding on the inner side facing the other letter, which
+// read as a visible "A    D" gap at rest even with the flex gap above
+// already small; a tight box puts that padding budget outside instead.
+.site-header__logo .stretch-letter {
+  width: 0.8em;
+}
+
+// mix-blend-mode: screen lightens wherever two same-colored shapes
+// paint over each other (screen(c, c) = 1 - (1-c)² — always lighter than
+// c alone), so this only visibly does anything in the one place it
+// should: where a stretched A and D's overflow actually overlaps.
+// Everywhere else each glyph still paints at its normal, full-strength
+// color, since isolation: isolate above means there's nothing behind it
+// to blend against until the other letter's pixels actually arrive.
+// Works the same way regardless of which of the 4 theme colors is
+// active, since it's always blending a color against itself, never
+// against the fixed page background.
+.site-header__logo .stretch-letter__glyph {
+  mix-blend-mode: screen;
+}
+
+// One single transition drives every path in and out of the stretched
+// state — the idle pulse (toggled by assets/js/fx/logo-pulse.js), hover,
+// and focus all just add/remove the same target transform below, never
+// a competing @keyframes animation. That's a deliberate rework, not the
+// original design: an earlier version drove the idle pulse with
+// @keyframes instead, and because an active CSS animation overrides a
+// plain transition for the same property, hovering mid-pulse (animation:
+// none plus a new target value, in the same style recalc) had no
+// reliable "before" value to transition from and could visibly jump —
+// read as the hover reaction being disconnected/out of place rather than
+// part of the same motion. Plain transitions always interpolate from
+// whatever the real current value is, so that whole class of glitch
+// can't happen here. The asymmetric durations (snap in fast, ease out
+// slow) reuse ambient-line's own SNAP_MS/VANISH_MS numbers exactly, so
+// this reads as part of the same family of motion as the ambient-line
+// bursts rather than its own separate thing.
+//
+// No text-shadow here, unlike the nav words/submenu below — those fake
+// weight on Gruppo (which has no bold face at all) via a multi-direction
+// shadow. Limelight is already a heavy, single-weight display face, so
+// scaleX alone (just widening an already-bold glyph) reads as bold with
+// no synthetic help needed.
+.site-header__logo .stretch-letter__glyph {
+  transform: scaleX(1);
+  transition: transform 0.6s ease;
+}
+
+// A and D start from different native glyph widths in Limelight (measured
+// via getBoundingClientRect() at the real 3rem font-size: A 31.77px, D
+// 36.98px — D is ~16% wider), so a shared scaleX made their pulses
+// visibly mismatched in size. Same fix as the submenu's dev-e1/dev-o/etc.
+// in Round 7 and Gruppo's own A/D in Round 9: solve each letter's own
+// scaleX so native-width × scaleX lands on the same target instead of
+// reusing one number — re-measured from scratch for Limelight rather
+// than reusing Gruppo's 1.9/1.55, since a different typeface's glyphs
+// have different native proportions. These two values (1.5/1.3) are also
+// deliberately smaller than they'd be worked out in isolation: once the
+// resting box/gap above were tightened so A and D sit close at rest, the
+// *same* scaleX pair that looked right against the old, roomier spacing
+// pushed the stretched glyphs ~20px into each other — unreadable as two
+// letters, just a fused blob. Retuned down until the stretched overlap
+// read as a clean crossing-of-strokes again (~8px), measured the same
+// getBoundingClientRect()-on-both-glyphs way as the original overlap
+// tuning. Changing the resting gap/box width again later means re-
+// checking this pair too — they're a matched set, not independent.
+.site-header__logo .stretch-letter__glyph--logo-a.is-pulsing,
+.site-header__logo:focus-within .stretch-letter__glyph--logo-a {
+  transition: transform 0.1s ease-out;
+  transform: scaleX(1.5);
+}
+
+.site-header__logo .stretch-letter__glyph--logo-d.is-pulsing,
+.site-header__logo:focus-within .stretch-letter__glyph--logo-d {
+  transition: transform 0.1s ease-out;
+  transform: scaleX(1.3);
 }
 
 // WORK gets a submenu. No extra wrapper needed — the chevron button and
@@ -428,13 +581,16 @@
   transition: transform 0.3s ease;
 }
 
-// Opens on hover/focus for mouse and keyboard users (:focus-within covers
-// tabbing onto WORK or into the sublinks themselves), and because it's
-// keyed off the whole .nav-overlay__item--work (not just the link), the
-// submenu stays open while the pointer is anywhere within it, including
-// once it's over the revealed sublinks. Touch devices have no hover state,
-// so .is-open (toggled by navbar.js on tapping .nav-overlay__disclosure)
-// covers tapping instead.
+// Opens on hover/focus for mouse and keyboard users on desktop (:focus-
+// within covers tabbing onto WORK or into the sublinks themselves), and
+// because it's keyed off the whole .nav-overlay__item--work (not just the
+// link), the submenu stays open while the pointer is anywhere within it,
+// including once it's over the revealed sublinks. Touch devices have no
+// hover state, so .is-open covers tapping instead — toggled either by
+// tapping WORK's own link (see navbar.js: on mobile its click is
+// intercepted to toggle instead of navigate, since the separate
+// .nav-overlay__disclosure chevron is too small a target to rely on) or
+// by that chevron button directly.
 .nav-overlay__item--work:focus-within .nav-overlay__chevron,
 .nav-overlay__item--work.is-open .nav-overlay__chevron {
   transform: rotate(180deg);
@@ -443,7 +599,9 @@
 // Slides out to the right of WORK rather than dropping down below it.
 // Same CSS-grid trick as before, just on the inline axis (columns, not
 // rows) so it grows sideways: animating to an intrinsic width (`auto`)
-// isn't possible with transition, but 0fr -> 1fr fakes it smoothly.
+// isn't possible with transition, but 0fr -> 1fr fakes it smoothly. This
+// is the desktop default — @include mobile below replaces it with a
+// below-WORK drop, since sideways has nowhere to go on a narrow phone.
 .nav-overlay__sub-wrap {
   align-self: center;
   display: grid;
@@ -516,12 +674,24 @@
   .nav-overlay__link {
     font-size: clamp(2.2rem, 12vw, 5.5rem);
   }
+}
 
-  // The sideways slide-out has nowhere to go on a narrow phone (it was
-  // running off the right edge of the screen) — drop the submenu below
-  // WORK instead, as its own full-width row, by letting the item wrap and
-  // reserving the sub-wrap its own line (flex-basis: 100%), then revealing
-  // it by growing a grid ROW (height) instead of a column (width).
+// Mobile has no hover, so every stretch letter (main words and submenu
+// alike) just sits permanently in its wide resting state — no narrow
+// state ever triggers. That's deliberate: it reads as more lively/fun on
+// mobile than plain text would, so there's no mobile override here at
+// all — the shared (desktop) rules above apply unchanged on every
+// breakpoint. (A mobile narrow-default was tried on 2026-12-25 and
+// reverted the same day — see the stretched-letter section's "Mobile
+// default state" note for the full back-and-forth before reintroducing
+// this.)
+
+// The sideways slide-out has nowhere to go on a narrow phone (it was
+// running off the right edge of the screen) — drop the submenu below
+// WORK instead, as its own full-width row, by letting the item wrap and
+// reserving the sub-wrap its own line (flex-basis: 100%), then revealing
+// it by growing a grid ROW (height) instead of a column (width).
+@include mobile {
   .nav-overlay__item--work {
     flex-wrap: wrap;
   }
@@ -600,5 +770,22 @@
 
   .nav-overlay__sublink:hover {
     opacity: 1;
+  }
+
+  // Same hold-while-hovered reaction as :focus-within above, both
+  // letters together — deliberately the opposite direction from the nav
+  // words' own hover (which calms a permanently-wide word down to flat).
+  // That's not a mismatch: those are words being read, so hover trades
+  // fun for legibility right as you're about to act on them; this is a
+  // decorative mark, so a hover "reward" that leans into the stretch
+  // reads better than a calm-down would.
+  .site-header__logo:hover .stretch-letter__glyph--logo-a {
+    transition: transform 0.1s ease-out;
+    transform: scaleX(1.5);
+  }
+
+  .site-header__logo:hover .stretch-letter__glyph--logo-d {
+    transition: transform 0.1s ease-out;
+    transform: scaleX(1.3);
   }
 }

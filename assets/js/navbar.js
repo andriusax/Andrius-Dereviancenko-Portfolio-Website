@@ -6,7 +6,12 @@
   if (!toggle || !overlay) return;
 
   const workItem = overlay.querySelector(".nav-overlay__item--work");
+  const workLink = workItem?.querySelector(".nav-overlay__link");
   const disclosureBtn = workItem?.querySelector(".nav-overlay__disclosure");
+  // Must match $breakpoint-mobile in _sass/_variables.scss — there's no
+  // build step to share one constant between Sass and JS, so keep these in
+  // sync by hand if that value ever changes.
+  const isMobileWidth = () => window.matchMedia("(max-width: 767px)").matches;
 
   const setOpen = (open) => {
     toggle.classList.toggle("is-active", open);
@@ -24,18 +29,17 @@
     setOpen(!overlay.classList.contains("is-open"));
   });
 
-  // Every link closes the overlay on click, WORK included — clicking the
-  // word itself navigates to the /work/ fallback page like any other link.
+  // Every link closes the overlay on click — except WORK's own link, which
+  // gets its own handler below, since on mobile it doesn't navigate at all.
   overlay.querySelectorAll("a").forEach((link) => {
+    if (link === workLink) return;
     link.addEventListener("click", () => setOpen(false));
   });
 
-  // The submenu opens on hover/focus for mouse and keyboard users (pure
-  // CSS, see _navbar.scss). Touch devices have no hover state, so tapping
-  // WORK's own link would just navigate away immediately — the separate
-  // .nav-overlay__disclosure button exists so tapping it can toggle
-  // .is-open instead, without ever triggering that navigation.
-  if (workItem && disclosureBtn) {
+  // The submenu reveal itself is pure CSS (:hover/:focus-within and
+  // .is-open in _navbar.scss) — this block only handles what toggles
+  // .is-open and keeps aria-expanded in sync.
+  if (workItem && workLink && disclosureBtn) {
     const syncExpanded = () => {
       const open = workItem.classList.contains("is-open") || workItem.matches(":hover, :focus-within");
       disclosureBtn.setAttribute("aria-expanded", String(open));
@@ -43,6 +47,21 @@
 
     disclosureBtn.addEventListener("click", (e) => {
       e.stopPropagation();
+      workItem.classList.toggle("is-open");
+      syncExpanded();
+    });
+
+    // On mobile, WORK's own link becomes the (much bigger) tap target that
+    // reveals the submenu instead of navigating to /work/ — the separate
+    // disclosure chevron is too small to be the only way in on a touch
+    // device. On desktop, hovering already reveals the submenu, so a click
+    // here just behaves like a normal nav link and navigates.
+    workLink.addEventListener("click", (e) => {
+      if (!isMobileWidth()) {
+        setOpen(false);
+        return;
+      }
+      e.preventDefault();
       workItem.classList.toggle("is-open");
       syncExpanded();
     });
