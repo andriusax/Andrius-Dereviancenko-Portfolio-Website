@@ -2,7 +2,7 @@
 layout: default
 ---
 {% assign projects = site.projects | where: "discipline", page.discipline | sort: "order" %}
-<div class="work">
+<div class="work reactive-shapes-host">
   <div class="work__preview">
     {% for project in projects %}
       {% if project.image and project.image != "" %}
