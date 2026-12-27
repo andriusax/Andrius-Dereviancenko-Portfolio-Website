@@ -5,7 +5,7 @@
 (() => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  document.querySelectorAll(".magnetic").forEach((el) => {
+  document.querySelectorAll(FX.MAGNETIC_SELECTOR).forEach((el) => {
     const strength = Number(el.dataset.magneticStrength || 0.35);
 
     el.addEventListener("mousemove", (e) => {

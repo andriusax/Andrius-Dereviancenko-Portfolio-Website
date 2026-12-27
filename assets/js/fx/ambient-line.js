@@ -26,7 +26,6 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const SVG_NS = "http://www.w3.org/2000/svg";
-  const MOBILE_BREAKPOINT = 767; // matches $breakpoint-mobile in _variables.scss
 
   // Population: how many clusters are alive at once, and how often that
   // target is re-rolled so the population visibly drifts over time instead
@@ -46,9 +45,9 @@
   // a speed-line and nothing said so far has been about the appearance.
   // Durations are set inline per-phase by this file, not fixed in the SCSS
   // (see spawnCluster below) — keep VANISH_MS and VANISH_BLUR_PX here as
-  // the source of truth if retuning.
+  // the source of truth if retuning. HOLD_MIN_MS/HOLD_MAX_MS live in
+  // FX (fx-constants.js) since logo-pulse.js shares them on purpose.
   const SNAP_MS = 100;
-  const HOLD_MIN_MS = 1600, HOLD_MAX_MS = 3200;
   const VANISH_MS = 600;
   const VANISH_BLUR_PX = 6;
 
@@ -355,7 +354,7 @@
         const idx = field.clusters.indexOf(cluster);
         if (idx !== -1) field.clusters.splice(idx, 1);
       }, VANISH_MS);
-    }, SNAP_MS + rand(HOLD_MIN_MS, HOLD_MAX_MS));
+    }, SNAP_MS + rand(FX.HOLD_MIN_MS, FX.HOLD_MAX_MS));
   };
 
   const rerollTarget = (field) => {
@@ -364,7 +363,7 @@
   };
 
   const initField = (svg) => {
-    const isMobile = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches;
+    const isMobile = window.matchMedia(`(max-width: ${FX.MOBILE_BREAKPOINT}px)`).matches;
     const field = {
       svg,
       clusters: [],

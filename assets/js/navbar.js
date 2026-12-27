@@ -8,10 +8,10 @@
   const workItem = overlay.querySelector(".nav-overlay__item--work");
   const workLink = workItem?.querySelector(".nav-overlay__link");
   const disclosureBtn = workItem?.querySelector(".nav-overlay__disclosure");
-  // Must match $breakpoint-mobile in _sass/_variables.scss — there's no
-  // build step to share one constant between Sass and JS, so keep these in
-  // sync by hand if that value ever changes.
-  const isMobileWidth = () => window.matchMedia("(max-width: 767px)").matches;
+  // FX.MOBILE_BREAKPOINT (fx-constants.js) still has a separate, by-hand
+  // copy in $breakpoint-mobile in _sass/_variables.scss — no build step
+  // shares a constant between Sass and JS, so that one stays manual.
+  const isMobileWidth = () => window.matchMedia(`(max-width: ${FX.MOBILE_BREAKPOINT}px)`).matches;
 
   const setOpen = (open) => {
     toggle.classList.toggle("is-active", open);

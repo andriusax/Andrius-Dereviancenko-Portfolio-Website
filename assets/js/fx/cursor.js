@@ -28,7 +28,7 @@
   });
 
   document.addEventListener("pointerover", (e) => {
-    const isInteractive = Boolean(e.target.closest("a, button, .magnetic"));
+    const isInteractive = Boolean(e.target.closest(`a, button, ${FX.MAGNETIC_SELECTOR}`));
     dot.classList.toggle("is-hovering-link", isInteractive);
   });
 
