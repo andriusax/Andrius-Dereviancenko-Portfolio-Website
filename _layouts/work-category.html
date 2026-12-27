@@ -22,14 +22,14 @@ layout: default
   </div>
 
   <div class="work__main">
-    <a href="{{ '/work/' | relative_url }}" class="project-nav-back reveal">&larr; back</a>
+    <a href="{{ '/work/' | relative_url }}" class="project-nav-back magnetic reveal">&larr; back</a>
     <h1 class="work__heading reveal">{{ page.title }}</h1>
     <ul class="work-list">
       {% for project in projects %}
         <li class="work-list__item reveal" data-reveal-delay="{{ forloop.index0 | times: 50 }}">
           <hr class="work-list__divider">
           <a href="{{ project.url | relative_url }}" class="work-list__link" data-project="{{ project.slug }}">
-            {{ project.title }}
+            <span class="magnetic">{{ project.title }}</span>
             <span class="work-list__category">{{ project.category }}</span>
           </a>
         </li>
