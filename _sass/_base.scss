@@ -64,19 +64,7 @@ img, svg {
   padding-right: var(--page-pad);
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-.text-meta { font-size: var(--fs-meta); line-height: var(--lh-meta); }
-.text-nav { font-size: var(--fs-nav); line-height: var(--lh-nav); }
 .text-body { font-size: var(--fs-body); line-height: var(--lh-body); }
-.text-subheading { font-size: var(--fs-subheading); line-height: var(--lh-subheading); }
 .text-heading { font-size: var(--fs-heading); line-height: var(--lh-heading); }
 .text-hero { font-size: var(--fs-hero); line-height: var(--lh-hero); }
 
