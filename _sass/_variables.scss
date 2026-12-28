@@ -25,8 +25,13 @@ $breakpoint-mobile: 767px;
   --paper: #FFFFFF;
 
   // Active theme (swapped by the color switcher — assets/js/color-switcher.js)
+  // --color-accent here is a darker variant of --blue, text-only, kept for
+  // this (default) theme alone on request. The other three themes' accents
+  // were tried darker too and reverted — the "orange" theme shares this same
+  // blue but needed to revert it as well, since the darker shade's contrast
+  // against the bright orange background was too low to read comfortably.
   --color-bg: var(--yellow);
-  --color-accent: var(--blue);
+  --color-accent: #7899B8;
   --color-ink: var(--ink);
   --color-divider: rgba(255, 82, 0, 0.5);
 
