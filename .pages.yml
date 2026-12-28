@@ -95,6 +95,12 @@ content:
     fields:
       - name: email
         type: string
+      - name: github_label
+        label: GitHub display text
+        type: string
+      - name: github_url
+        label: GitHub URL
+        type: string
       - name: instagram_label
         label: Instagram display text
         type: string
