@@ -67,6 +67,12 @@
   opacity: 0.65;
 }
 
+.contact__socials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
 .contact__value:hover,
 .contact__value:focus-visible {
   text-decoration: underline;
